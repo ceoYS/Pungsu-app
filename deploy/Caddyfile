@@ -1,0 +1,10 @@
+# HTTPS 역방향 프록시 견본. shop.example을 실제 주소로 바꾼다. PUBLIC_ORIGIN과 같은 주소여야 한다.
+# Caddy는 인증서를 직접 발급하고 원래 Host를 그대로 넘긴다. 서버는 Host가 다르면 403을 준다.
+# 접속 기록은 켜지 않았다. 켜려면 결제 복귀 주소의 쿼리(paymentKey)와 쿠키를 먼저 지운다.
+shop.example {
+	request_body {
+		max_size 64KB
+	}
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy 127.0.0.1:8000
+}

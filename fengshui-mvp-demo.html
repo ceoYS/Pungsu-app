@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="이사나 계약 전에 전통 풍수 규칙으로 집의 방위를 살펴보고 판정마다 근거를 보여주는 데모">
+<meta name="robots" content="noindex">
+<title>풍수 집평가 (데모)</title>
+<link rel="icon" href="data:,">
+<style>/* 흰 배경, 남색 글자, 파랑 강조 하나. 구조와 값은 ui-elements.html을 따랐다. */
+
+/*
+ * 제목과 큰 숫자용 가는 글꼴. 파일을 내려받지 않고 기기에 이미 있는 것만 찾아 쓴다.
+ * 굵기를 300으로 적으면 가는 한글이 없는 안드로이드에서 숫자만 가늘어진다.
+ * 그래서 가는 글꼴을 400 자리에 넣었다. 하나도 없으면 한글과 숫자가 함께 보통 굵기로 나온다.
+ * 굵기는 400과 600만 쓴다. 300이나 500은 기기 글꼴에 없는 경우가 많아 한글과 숫자가 어긋난다.
+ */
+@font-face {
+  font-family: "Title KR"; font-weight: 400;
+  src: local("Pretendard Light"), local("Pretendard-Light"),
+    local("AppleSDGothicNeo-Light"),
+    local("Noto Sans KR Light"), local("NotoSansKR-Light"), local("Noto Sans CJK KR Light"), local("NotoSansCJKkr-Light"),
+    local("Malgun Gothic Semilight"), local("MalgunGothic-Semilight");
+}
+:root {
+  --body: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  --title: "Title KR", var(--body);
+  --navy: #14213d;
+  --text: #33415c;
+  --muted: #5b6b85;
+  --line: #d8e0ec;
+  --soft: #f7f9fc;
+  --blue: #1d6fe0;
+  --blue-deep: #1559b8; /* 옅은 파랑 바탕 위의 작은 글자. 대비를 맞춘다 */
+  --blue-soft: #eaf2fe;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--body); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  background: #fff; color: var(--navy); font-weight: 400;
+  word-break: keep-all; overflow-wrap: break-word; -webkit-text-size-adjust: 100%;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+h2:focus { outline: none; }
+
+.wrap { max-width: 430px; margin: 0 auto; padding: 24px 20px 48px; }
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+.step { font-size: 12px; font-weight: 600; color: var(--blue); letter-spacing: 0.04em; }
+.step.gap { margin-top: 20px; }
+.steps { display: flex; gap: 4px; margin: 4px 0 20px; }
+.steps i { flex: 1; height: 3px; border-radius: 2px; background: var(--line); }
+.steps i.on { background: var(--blue); }
+
+h2 { font-family: var(--title); font-size: 25px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.3; margin: 8px 0; }
+h4 { font-size: 15px; font-weight: 600; line-height: 1.4; margin: 36px 0 10px; }
+.sub { font-size: 14.5px; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+.inputs { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.opt { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.note { font-size: 13px; color: var(--muted); line-height: 1.65; margin-top: 12px; }
+.center { text-align: center; }
+.foot { font-size: 12px; color: var(--muted); line-height: 1.65; margin-top: 24px; text-align: center; }
+.error { min-height: 20px; margin-top: 20px; font-size: 13.5px; font-weight: 600; line-height: 1.5; }
+
+/* 입력. 손가락으로 누르는 것은 모두 44px 이상이다 */
+.field { display: block; font-size: 15px; font-weight: 600; margin: 24px 0 8px; }
+input[type=text] {
+  width: 100%; min-height: 48px; padding: 12px; font-size: 16px; border: 1px solid #8f9db4; border-radius: 8px; background: #fff;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip {
+  min-height: 44px; min-width: 44px; padding: 8px 15px; font-size: 14.5px; font-weight: 400;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--text);
+}
+.chip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.check { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; margin-top: 12px; padding: 11px 0; font-size: 14px; line-height: 1.55; cursor: pointer; }
+.check input { width: 22px; height: 22px; flex: none; accent-color: var(--blue); }
+.q { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.q p { font-size: 14.5px; line-height: 1.55; }
+
+.btn {
+  display: block; width: 100%; min-height: 52px; padding: 14px; margin-top: 12px; text-align: center;
+  background: var(--blue); color: #fff; font-size: 16px; font-weight: 600; line-height: 1.4;
+  border: 1px solid var(--blue); border-radius: 10px;
+}
+.btn.ghost { background: #fff; color: var(--navy); border-color: #b3bfd1; }
+.btn:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+.link { background: none; border: 0; min-height: 44px; min-width: 44px; padding: 8px 0; font-size: 13.5px; text-align: left; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.link.center { display: block; margin: 8px auto 0; text-align: center; }
+
+/* 나침반 측정 */
+.sense { border-top: 1px solid var(--navy); border-bottom: 1px solid var(--line); padding: 16px 0; font-size: 14px; line-height: 1.65; color: var(--text); }
+.sense .now { font-family: var(--title); font-size: 34px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; color: var(--navy); text-align: center; margin-top: 16px; font-variant-numeric: tabular-nums; }
+.sense .note { min-height: 21px; margin-top: 6px; }
+
+/* 격자 */
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.cell {
+  min-height: 84px; padding: 8px 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.35;
+}
+.cell b { font-size: 14px; font-weight: 600; color: var(--navy); }
+.cell.center { background: #fff; border-style: dashed; }
+.cell.mark-door { border-color: var(--blue); background: var(--blue-soft); }
+.cell.mark-main { border: 2px solid var(--navy); }
+.cell.mark-kitchen { border: 2px dashed var(--navy); }
+
+/* 길흉 지도 */
+.map { gap: 4px; }
+.map .cell { min-height: 104px; border-radius: 4px; }
+.map .cell b { font-size: 20px; line-height: 1.25; }
+.map .cell small { font-size: 12.5px; color: var(--text); }
+.map .cell em {
+  font-style: normal; font-size: 12px; font-weight: 600; line-height: 1.5; color: #fff; background: var(--navy);
+  border-radius: 3px; padding: 1px 7px; margin-top: 3px;
+}
+.map .good { background: var(--blue-soft); border-color: #b9d4f8; }
+.map .good b { color: var(--blue-deep); }
+.map .bad { background: #fff; }
+.map .bad b { font-weight: 400; color: var(--navy); }
+.map .na b { font-size: 13px; font-weight: 400; color: var(--muted); }
+.map .mine { border-color: var(--navy); }
+.map .wall-top { border-top-width: 5px; }
+.map .wall-right { border-right-width: 5px; }
+.map .wall-bottom { border-bottom-width: 5px; }
+.map .wall-left { border-left-width: 5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; line-height: 1.5; color: var(--muted); margin-top: 10px; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; border: 1px solid #b3bfd1; background: #fff; vertical-align: -1px; }
+.dot.good { background: var(--blue-soft); border-color: var(--blue); }
+.dot.wall { height: 5px; background: var(--navy); border: 0; vertical-align: 2px; }
+
+/* 카드와 상자 */
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 12px; }
+.card h3 { font-size: 15.5px; font-weight: 600; line-height: 1.4; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tag { flex: none; font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.tag.good { background: var(--blue-soft); color: var(--blue-deep); }
+.tag.bad { background: #e4e9f2; color: var(--navy); }
+.tag.plain { border: 1px solid var(--line); color: var(--navy); }
+.tag.na { background: #fff; color: var(--muted); border: 1px dashed #b3bfd1; }
+.lines { margin-top: 10px; font-size: 14px; line-height: 1.65; color: var(--text); }
+.lines dt { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 10px; }
+.box { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 12px; font-size: 14px; line-height: 1.65; color: var(--text); }
+.box p + p { margin-top: 6px; }
+.box b { font-weight: 600; color: var(--navy); }
+.box.warn, .box.demo { border-color: var(--navy); }
+.flag { font-size: 13px; line-height: 1.55; border: 1px solid var(--navy); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+.flow { list-style: none; counter-reset: flow; margin-bottom: 8px; }
+.flow li { counter-increment: flow; position: relative; padding: 0 0 14px 34px; font-size: 14px; line-height: 1.6; color: var(--text); }
+.flow li::before {
+  content: counter(flow); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--blue-soft); color: var(--blue-deep); font-size: 12px; font-weight: 600; line-height: 22px; text-align: center;
+}
+.flow b { display: block; font-weight: 600; color: var(--navy); }
+
+/* 점수 */
+.scorebox { text-align: center; padding: 28px 0 4px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.who { font-size: 13.5px; font-weight: 600; margin-bottom: 8px; }
+.score { font-family: var(--title); font-size: 76px; font-weight: 400; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.two .score { font-size: 48px; }
+.score small { font-size: 22px; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-left: 2px; }
+.score.none, .two .score.none { font-size: 20px; letter-spacing: -0.02em; line-height: 48px; }
+.scorecap { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.55; }
+
+/* 점수 계산표 */
+.sum { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.sum th { text-align: left; font-weight: 600; white-space: nowrap; }
+.sum th, .sum td { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.sum .gauge { width: 100%; padding: 0 12px; }
+.gauge span { display: block; height: 12px; background: #e4e9f2; }
+.gauge i { display: block; height: 100%; background: var(--blue); }
+.gauge i.bad { background: var(--navy); }
+.sum .calc { white-space: nowrap; color: var(--muted); text-align: right; }
+.sum .num { white-space: nowrap; text-align: right; padding-left: 14px; }
+.sum tfoot th, .sum tfoot td { border-top: 1px solid var(--navy); border-bottom: 0; }
+.sum tfoot .num { font-size: 17px; font-weight: 600; color: var(--blue-deep); }
+.stars th { font-weight: 400; }
+
+/* 잠금. 실제 문장은 HTML에 없고 막대만 있다. */
+.lock p { font-size: 14px; line-height: 1.6; color: var(--muted); margin-top: 8px; }
+.skel { margin-top: 14px; }
+.skel i { display: block; height: 10px; border-radius: 5px; background: #e4e9f2; margin-top: 8px; }
+.skel i:nth-child(2) { width: 86%; }
+.skel i:nth-child(3) { width: 62%; }
+
+/* 상품 */
+.plan { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid #b3bfd1; border-radius: 12px; padding: 18px; margin-top: 12px; }
+.plan.pick { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.planhead { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; line-height: 1.4; }
+.planhead b, .price { font-weight: 600; }
+.price { flex: none; color: var(--blue); }
+.plan .item { display: block; font-size: 14px; line-height: 1.6; color: var(--text); margin-top: 8px; }
+
+/* 설명과 출처 */
+details { border-bottom: 1px solid var(--line); }
+summary { font-size: 14.5px; font-weight: 600; line-height: 1.5; padding: 12px 0; min-height: 46px; cursor: pointer; }
+details > :last-child { padding-bottom: 16px; }
+details > summary:last-child { padding-bottom: 12px; }
+.limits { list-style: none; margin-top: 6px; }
+.limits li { font-size: 14px; line-height: 1.65; color: var(--text); padding: 12px 0; border-bottom: 1px solid var(--line); }
+.limits li:last-child { border-bottom: 0; }
+.limits small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+@media (max-width: 340px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .sum .gauge { padding: 0 8px; }
+}
+
+@media print {
+  .no-print { display: none; }
+  .card, .box, .cell, tr { break-inside: avoid; }
+  .map .good, .map .cell em, .gauge span, .gauge i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<main id="app" class="wrap"></main>
+<noscript><p class="wrap">이 화면은 자바스크립트가 켜져 있어야 볼 수 있어요.</p></noscript>
+<script>/*
+ * 풍수 집평가 계산 코어
+ *
+ * - 순수 함수만 둔다. DOM, 저장소, 시계, 난수, 네트워크, AI를 쓰지 않는다. 같은 입력이면 같은 결과다.
+ * - 화면 문장은 여기서 만들지 않는다. 문장은 templates.js가 이 결과를 보고 만든다.
+ * - 절 번호는 docs/PRD.md 기준이다.
+ *
+ * 가정 교체 지점 (한 곳씩)
+ *   D2 동·서사택 기준  → houseGroup()
+ *   D3 부엌 판정 기준  → kitchenStar()
+ *   D4 본명괘 연도 경계 → effectiveYear()
+ *   (잠금 범위와 가격은 app.js의 PAYWALL)
+ */
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.FengshuiCalc = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  // ── 표 ────────────────────────────────────────────────────────────────
+
+  // 방위 번호 0~7. lines는 괘의 세 줄(효)이고 순서는 아래, 가운데, 위다. (5.3, 5.5, 5.6)
+  const DIRS = [
+    { name: '북', gua: '감', group: '동', lines: [0, 1, 0] },
+    { name: '동북', gua: '간', group: '서', lines: [0, 0, 1] },
+    { name: '동', gua: '진', group: '동', lines: [1, 0, 0] },
+    { name: '동남', gua: '손', group: '동', lines: [0, 1, 1] },
+    { name: '남', gua: '리', group: '동', lines: [1, 0, 1] },
+    { name: '서남', gua: '곤', group: '서', lines: [0, 0, 0] },
+    { name: '서', gua: '태', group: '서', lines: [1, 1, 0] },
+    { name: '서북', gua: '건', group: '서', lines: [1, 1, 1] }
+  ];
+
+  // 별 점수는 원전에 없고 서비스가 정한 값이다. (5.8)
+  const STARS = {
+    생기: { luck: '길', score: 100 },
+    천의: { luck: '길', score: 90 },
+    연년: { luck: '길', score: 90 },
+    복위: { luck: '길', score: 80 },
+    화해: { luck: '흉', score: 30 },
+    육살: { luck: '흉', score: 20 },
+    오귀: { luck: '흉', score: 10 },
+    절명: { luck: '흉', score: 0 }
+  };
+
+  // 다른 줄의 조합 → 별. 키는 아래·가운데·위 순서로 다르면 1. (5.6)
+  const STAR_BY_DIFF = {
+    '000': '복위', '100': '화해', '001': '생기', '010': '절명',
+    '110': '천의', '011': '오귀', '111': '연년', '101': '육살'
+  };
+
+  // 3x3 격자. 왼쪽 위가 0, 가운데(중궁)가 4. (5.3)
+  const CELL_ANGLE = [315, 0, 45, 270, null, 90, 225, 180, 135];
+  const CENTER = 4;
+  const WALL_ANGLE = { top: 0, right: 90, bottom: 180, left: 270 };
+  const EDGE_WALL = { 1: 'top', 3: 'left', 5: 'right', 7: 'bottom' };
+  const CORNER_WALLS = { 0: ['top', 'left'], 2: ['top', 'right'], 6: ['bottom', 'left'], 8: ['bottom', 'right'] };
+
+  // 본명괘 수 → 방위 번호. 5는 성별에 따라 2나 8로 바뀌므로 표에 없다. (5.4)
+  const GUA_NUMBER_TO_DIR = { 1: 0, 2: 5, 3: 2, 4: 3, 6: 7, 7: 6, 8: 1, 9: 4 };
+
+  const DEFAULT_ERROR_DEG = 5; // 측정 오차 기본값 (D11)
+  const MAX_ERROR_DEG = 10; // 이보다 크면 다시 재야 한다 (5.2)
+  const YEAR_MIN = 1900;
+  const YEAR_MAX = 2099; // 본명괘 식을 검증한 범위
+
+  // 가중치 3:2:1과 항목별 출처. (5.7, 5.8)
+  const RULES = {
+    R1: { weight: 3, source_ids: ['S8', 'S9', 'S10'], source_level: '2차' },
+    R2: { weight: 2, source_ids: ['S6', 'S9'], source_level: '2차' },
+    R3: { weight: 1, source_ids: ['S6', 'S9'], source_level: '2차' }
+  };
+
+  const SHAPE_RULES = {
+    f1: { source_ids: ['S1', 'S4'], source_level: '원문' },
+    f2: { source_ids: ['S1', 'S4'], source_level: '원문' },
+    f3: { source_ids: ['S3'], source_level: '원문' },
+    f4: { source_ids: ['S1'], source_level: '원문' },
+    f5: { source_ids: ['S5'], source_level: '원문' }
+  };
+  const SHAPE_IDS = Object.keys(SHAPE_RULES);
+
+  const mod = (x, n) => ((x % n) + n) % n;
+  const unique = (list) => list.filter((x, i) => list.indexOf(x) === i);
+
+  // ── 가정 교체 지점 ─────────────────────────────────────────────────────
+
+  /**
+   * [가정 D2] 집의 동·서사택을 무엇으로 정하나: 현관 칸의 방위.
+   * 집의 좌(坐) 기준으로 바꾸려면 여기에 좌의 방위 번호를 넘긴다.
+   * 그때는 R1도 "본명괘와 좌"로 바뀌므로 PRD 15.1의 D2를 함께 확인한다.
+   */
+  function houseGroup(doorDir) {
+    return DIRS[doorDir].group;
+  }
+
+  /**
+   * [가정 D3] 부엌을 어느 기준으로 보나: 양택삼요 배합(현관과 같은 무리면 길).
+   * 좌흉향길 기준으로 바꾸려면 이 함수만 고친다. 화구가 향하는 방향 입력이 추가로 필요하다.
+   */
+  function kitchenStar(doorDir, kitchenDir) {
+    return star(doorDir, kitchenDir);
+  }
+
+  /**
+   * [가정 D4] 본명괘의 연도 경계: 입춘.
+   * 계산에 쓸 연도 후보를 배열로 돌려준다. 입춘 전후를 모르면 후보가 둘이다.
+   * 입춘 시각표가 없어서 날짜를 추정하지 않고 사용자의 답만 쓴다.
+   */
+  function effectiveYear(birthYear, ipchun) {
+    if (ipchun === 'before') return [birthYear - 1];
+    if (ipchun === 'unknown') return [birthYear, birthYear - 1];
+    return [birthYear];
+  }
+
+  // ── 기본 계산 ──────────────────────────────────────────────────────────
+
+  /** S(기준, 대상). 두 괘의 다른 줄로 별을 정한다. (5.6) */
+  function star(baseDir, targetDir) {
+    const a = DIRS[baseDir].lines;
+    const b = DIRS[targetDir].lines;
+    return STAR_BY_DIFF[a.map((line, i) => (line === b[i] ? '0' : '1')).join('')];
+  }
+
+  /** 격자 칸의 방위 번호. 중궁은 방위가 없어 null이다. (5.3) */
+  function cellDirection(heading, cell, doorWall) {
+    if (CELL_ANGLE[cell] === null) return null;
+    const theta = mod(heading + CELL_ANGLE[cell] - WALL_ANGLE[doorWall], 360);
+    return Math.round(theta / 45) % 8;
+  }
+
+  /** 가장 가까운 방위 경계까지의 각도 d. (5.2) */
+  function boundaryDistance(heading) {
+    return 22.5 - Math.abs(mod(heading + 22.5, 45) - 22.5);
+  }
+
+  /** 경계각인가. d ≤ e. 소수 계산에서 생기는 아주 작은 차이로 경계각을 놓치지 않게 여유를 둔다. (5.2) */
+  function isBoundary(heading, error) {
+    return boundaryDistance(heading) <= error + 1e-9;
+  }
+
+  /**
+   * 가장 가까운 경계의 양쪽 방위 번호. 순서는 H−e 쪽, H+e 쪽이다.
+   * d가 정확히 e이면 H−e나 H+e가 경계에 딱 걸린다. 그 각도를 반올림하면 두 후보가 같은 방위가 되므로
+   * 각도를 다시 반올림하지 않고 경계의 양쪽을 바로 고른다. e는 10도까지라 다른 경계를 넘지 않는다.
+   */
+  function boundaryNeighbors(heading) {
+    const k = Math.round((heading - 22.5) / 45);
+    return [mod(k, 8), mod(k + 1, 8)];
+  }
+
+  /**
+   * 나침반으로 잰 값을 하나로 합친다. (5.2)
+   * 359도와 1도의 평균이 0도가 되도록 sin과 cos로 평균을 낸다. 각도는 0.1도 단위로 맞춘다.
+   * steady가 false면 값이 너무 흩어져 쓸 수 없다. 다시 재야 한다.
+   */
+  function combineReadings(readings) {
+    if (!readings.length || !readings.every(Number.isFinite)) throw new RangeError('계산할 수 없는 측정값');
+    const rad = Math.PI / 180;
+    const sum = (fn) => readings.reduce((acc, r) => acc + fn(r * rad), 0);
+    const mean = mod(Math.atan2(sum(Math.sin), sum(Math.cos)) / rad, 360);
+    const heading = mod(Math.round(mean * 10) / 10, 360);
+    const spread = Math.max(...readings.map((r) => Math.abs(mod(r - heading + 180, 360) - 180)));
+    const error = Math.max(DEFAULT_ERROR_DEG, Math.ceil(spread * 10 - 1e-6) / 10);
+    return { heading, spread, error, steady: error <= MAX_ERROR_DEG };
+  }
+
+  /** 본명괘 수 1~9. 5는 남자 2, 여자 8로 바꾼 값이다. (5.4) */
+  function guaNumber(year, sex) {
+    const r = mod(year, 9);
+    const n = sex === 'male' ? mod(10 - r, 9) + 1 : mod(r + 3, 9) + 1;
+    if (n !== 5) return n;
+    return sex === 'male' ? 2 : 8;
+  }
+
+  /** 본명괘를 방위 번호로 돌려준다. */
+  function guaDirection(year, sex) {
+    return GUA_NUMBER_TO_DIR[guaNumber(year, sex)];
+  }
+
+  /** 문이 난 벽. 변의 가운데 칸은 저절로 정해지고 모서리 칸은 사용자가 고른다. */
+  function resolveDoorWall(cellDoor, doorWall) {
+    return doorWall || EDGE_WALL[cellDoor] || null;
+  }
+
+  // ── 입력 확인 ──────────────────────────────────────────────────────────
+
+  /** 계산할 수 없는 입력의 이름 목록. 비어 있으면 계산할 수 있다. */
+  function validateInput(input) {
+    const bad = [];
+    const isCell = (c) => c === 'unknown' || (Number.isInteger(c) && c >= 0 && c <= 8);
+    const e = input.errorDeg === undefined ? DEFAULT_ERROR_DEG : input.errorDeg;
+
+    if (input.heading !== null) {
+      if (!Number.isFinite(input.heading) || input.heading < 0 || input.heading >= 360) bad.push('heading');
+      // 직접 선택은 경계각 검사를 건너뛴다. 그래서 8방위의 한가운데 각도만 받는다.
+      else if (input.headingSource === 'manual' && input.heading % 45 !== 0) bad.push('heading');
+      if (!['compass', 'map', 'manual'].includes(input.headingSource)) bad.push('headingSource');
+    }
+    if (!Number.isFinite(e) || e < 0 || e > MAX_ERROR_DEG) bad.push('errorDeg');
+    ['cellDoor', 'cellMain', 'cellKitchen'].forEach((k) => { if (!isCell(input[k])) bad.push(k); });
+    // 문은 그 칸이 닿은 벽에만 날 수 있다. 어긋난 벽을 받으면 격자 전체가 다른 방향으로 돈다.
+    const at = Number.isInteger(input.cellDoor) ? input.cellDoor : CENTER;
+    const doorWalls = CORNER_WALLS[at] || (EDGE_WALL[at] ? [EDGE_WALL[at]] : null);
+    if (doorWalls) {
+      if (input.doorWall ? !doorWalls.includes(input.doorWall) : doorWalls.length > 1) bad.push('doorWall');
+    } else if (input.doorWall && !Object.keys(WALL_ANGLE).includes(input.doorWall)) bad.push('doorWall');
+    // 모르는 답을 "아니오"로 읽지 않는다.
+    SHAPE_IDS.forEach((id) => {
+      if (input.shape && ![undefined, 'yes', 'no', 'unknown'].includes(input.shape[id])) bad.push('shape.' + id);
+    });
+    if (!Number.isInteger(input.birthYear) || input.birthYear < YEAR_MIN || input.birthYear > YEAR_MAX) bad.push('birthYear');
+    if (![null, undefined, 'before', 'after', 'unknown'].includes(input.ipchun)) bad.push('ipchun');
+    if (!['male', 'female', 'both'].includes(input.sex)) bad.push('sex');
+    return bad;
+  }
+
+  // ── 판정 ──────────────────────────────────────────────────────────────
+
+  /** 현관 방향을 확정한다. 경계각이면 후보가 둘이다. (5.2) */
+  function readHeading(input) {
+    const error = input.errorDeg === undefined ? DEFAULT_ERROR_DEG : input.errorDeg;
+    if (input.heading === null) {
+      return { value: null, source: null, error, distance: null, boundary: false, unverified: false, candidates: [], facings: [] };
+    }
+    const value = input.heading;
+    const distance = boundaryDistance(value);
+    const manual = input.headingSource === 'manual';
+    const boundary = !manual && isBoundary(value, error);
+    return {
+      value,
+      source: input.headingSource,
+      error: manual ? null : error,
+      distance,
+      boundary,
+      unverified: manual, // 화면에 "방향 직접 선택, 오차 확인 안 됨"을 띄운다
+      candidates: boundary ? [mod(value - error, 360), mod(value + error, 360)] : [value],
+      facings: boundary ? boundaryNeighbors(value) : [Math.round(value / 45) % 8] // 문이 바라보는 방위 번호
+    };
+  }
+
+  /**
+   * 현관·안방·부엌 한 곳의 방위 후보.
+   * state: ok | no_heading | unknown | center | no_door(현관이 정해지지 않아 격자를 돌릴 수 없음)
+   */
+  function locate(cell, heading, doorWall) {
+    let state = 'ok';
+    if (!heading.facings.length) state = 'no_heading';
+    else if (cell === 'unknown') state = 'unknown';
+    else if (cell === CENTER) state = 'center';
+    else if (!doorWall) state = 'no_door';
+    return { state, dirs: state === 'ok' ? heading.facings.map((f) => cellDirection(f * 45, cell, doorWall)) : [] };
+  }
+
+  /** 후보별 별을 판정 하나로 합친다. 후보가 여럿이면 별 이름과 점수를 내지 않는다. (5.2, 5.9) */
+  function settle(stars) {
+    if (stars.length === 1) {
+      return { status: 'decided', star: stars[0], luck: STARS[stars[0]].luck, score: STARS[stars[0]].score };
+    }
+    const lucks = unique(stars.map((s) => STARS[s].luck));
+    if (lucks.length === 1) return { status: 'luck_only', star: null, luck: lucks[0], score: null };
+    return { status: 'undecided', star: null, luck: null, score: null };
+  }
+
+  /** 자리가 정해지지 않아 계산할 수 없는 이유. 현관을 먼저 본다. */
+  function placeProblem(slots) {
+    for (const [name, place] of slots) {
+      if (place.state === 'no_heading') return 'heading_missing';
+      if (place.state === 'unknown') return name + '_unknown';
+      if (place.state === 'center') return name + '_center';
+    }
+    return null;
+  }
+
+  const UNDECIDED = { status: 'undecided', star: null, luck: null, score: null };
+
+  /** 판정 기록 하나. (5.13) */
+  function makeVerdict(ruleId, stars, reason, inputs, detail) {
+    const settled = stars.length ? settle(stars) : UNDECIDED;
+    const rule = RULES[ruleId];
+    return Object.assign({ rule_id: ruleId }, settled, {
+      inputs,
+      detail, // 문장을 만들 때 쓰는 방위 번호 후보
+      weight: rule.weight,
+      source_ids: rule.source_ids.slice(),
+      source_level: rule.source_level,
+      reason: settled.status === 'decided' ? null : reason
+    });
+  }
+
+  const dirLabel = (d) => DIRS[d].gua + '(' + DIRS[d].name + ')';
+  function placeLabel(place) {
+    if (place.state === 'center') return '중궁';
+    if (place.state !== 'ok') return '모름';
+    return unique(place.dirs).map(dirLabel).join(' 또는 ');
+  }
+
+  /** 형세 5문항. 점수로 바꾸지 않고 확인한 수와 충족한 수만 센다. (5.10) */
+  function judgeShape(shape) {
+    const items = SHAPE_IDS.map((id) => {
+      const answer = (shape && shape[id]) || 'unknown';
+      let state;
+      if (answer === 'unknown') state = 'undecided';
+      else if (id === 'f4' && answer === 'no') state = 'na';
+      else if (id === 'f5') state = answer === 'no' ? 'met' : 'unmet';
+      else state = answer === 'yes' ? 'met' : 'unmet';
+      return Object.assign({ id, answer, state }, SHAPE_RULES[id]);
+    });
+    const count = (s) => items.filter((i) => i.state === s).length;
+    return { items, met: count('met'), checked: count('met') + count('unmet'), na: count('na'), undecided: count('undecided') };
+  }
+
+  /** 본명괘 기준 길흉 지도. 격자 8칸에 별을 붙인다. */
+  function buildLuckMap(guas, heading, doorWall) {
+    return CELL_ANGLE.map((angle, cell) => cell).filter((cell) => cell !== CENTER).map((cell) => {
+      const place = locate(cell, heading, doorWall);
+      const stars = [];
+      place.dirs.forEach((d) => guas.forEach((g) => stars.push(star(g, d))));
+      return Object.assign({ cell, dirs: unique(place.dirs) }, stars.length ? settle(stars) : UNDECIDED);
+    });
+  }
+
+  /**
+   * 비보 처방 B1~B5. 돈이 들지 않는 것만 낸다. (5.11)
+   *
+   * B1은 세 경우로 갈린다. 길성이 나오는 것과 같은 무리인 것이 같은 말이라서 생기는 결과다.
+   *   R1 길, R2 흉 → 옮기면 안방 항목도 길이 된다            (effect: r2_good)
+   *   R1 흉, R2 길 → 옮기면 안방 항목은 오히려 흉이 된다      (effect: r2_bad)
+   *   R1 흉, R2 흉 → 안방이 이미 본명괘 길방이라 옮길 것이 없다 (kind: keep)
+   */
+  function buildRemedies(r1, r2, r3, guas, luckMap, cellMain, shape) {
+    const list = [];
+    if (r1.luck === '흉' || r2.luck === '흉') {
+      const base = { id: 'B1', source_ids: ['S8'], source_level: '2차' };
+      const groups = unique(guas.map((g) => DIRS[g].group));
+      const mainOnMap = luckMap.find((m) => m.cell === cellMain);
+      if (groups.length > 1) {
+        list.push(Object.assign(base, { kind: 'undecided' }));
+      } else if (mainOnMap && mainOnMap.luck === '길') {
+        list.push(Object.assign(base, { kind: 'keep' }));
+      } else {
+        const single = guas.length === 1;
+        const targets = DIRS.map((d, dir) => dir).filter((dir) => DIRS[dir].group === groups[0])
+          .map((dir) => ({ dir, star: single ? star(guas[0], dir) : null }));
+        // 생기, 천의·연년, 복위 순서. 같은 점수면 방위 번호 순서를 지킨다.
+        if (single) targets.sort((a, b) => STARS[b.star].score - STARS[a.star].score || a.dir - b.dir);
+        list.push(Object.assign(base, {
+          kind: 'action',
+          targets,
+          cells: luckMap.filter((m) => m.luck === '길').map((m) => m.cell),
+          effect: r1.luck === '길' ? 'r2_good' : r1.luck === '흉' ? 'r2_bad' : 'unknown'
+        }));
+        list.push({ id: 'B2', kind: 'action', targets, source_ids: ['S8'], source_level: '설계' });
+      }
+    }
+    const answer = (id) => shape.items.find((i) => i.id === id).answer;
+    if (answer('f5') === 'yes') list.push({ id: 'B3', kind: 'action', source_ids: ['S5'], source_level: '설계' });
+    if (answer('f1') === 'no') list.push({ id: 'B4', kind: 'action', source_ids: ['S1'], source_level: '설계' });
+    if (answer('f2') === 'no') list.push({ id: 'B5', kind: 'action', source_ids: ['S1', 'S4'], source_level: '설계' });
+    if (r3.luck === '흉') list.push({ id: 'R3', kind: 'none', source_ids: ['S6', 'S9'], source_level: '2차' });
+    return list;
+  }
+
+  /**
+   * 종합 점수와 그 계산 과정. 세 항목이 모두 판정됐을 때만 sum과 total을 낸다. (5.8)
+   * 화면의 점수 계산표도 이 값을 그대로 쓴다. 화면에서 따로 계산하지 않는다.
+   */
+  function scoreParts(verdicts) {
+    const parts = verdicts.map((v) => ({
+      rule_id: v.rule_id, luck: v.luck, score: v.score, weight: v.weight,
+      points: v.status === 'decided' ? v.score * v.weight : null
+    }));
+    const weights = parts.reduce((acc, p) => acc + p.weight, 0);
+    if (!verdicts.every((v) => v.status === 'decided')) return { parts, weights, sum: null, total: null };
+    const sum = parts.reduce((acc, p) => acc + p.points, 0);
+    return { parts, weights, sum, total: Math.round(sum / weights) };
+  }
+
+  /**
+   * 집 하나를 평가한다.
+   * 성별이 both면 reports에 남자, 여자 순서로 두 개가 들어간다.
+   */
+  function evaluate(input) {
+    const bad = validateInput(input);
+    if (bad.length) throw new RangeError('계산할 수 없는 입력: ' + bad.join(', '));
+
+    const heading = readHeading(input);
+    const doorOnGrid = input.cellDoor !== 'unknown' && input.cellDoor !== CENTER;
+    const doorWall = doorOnGrid ? resolveDoorWall(input.cellDoor, input.doorWall) : null;
+    const door = locate(input.cellDoor, heading, doorWall);
+    const main = locate(input.cellMain, heading, doorWall);
+    const kitchen = locate(input.cellKitchen, heading, doorWall);
+
+    const shape = judgeShape(input.shape);
+    const groups = unique(door.dirs.map(houseGroup));
+    const house = { group: groups.length === 1 ? groups[0] : null, basis: '현관' };
+
+    // R2와 R3은 사람과 상관없이 정해진다.
+    const pairVerdict = (ruleId, name, place, judge) => {
+      const problem = placeProblem([['door', door], [name, place]]);
+      const stars = problem ? [] : door.dirs.map((d, i) => judge(d, place.dirs[i]));
+      return makeVerdict(ruleId, stars, problem || 'boundary',
+        { door: placeLabel(door), [name]: placeLabel(place), heading: heading.value, error: heading.error },
+        { door, [name]: place });
+    };
+    const r2 = pairVerdict('R2', 'main', main, star);
+    const r3 = pairVerdict('R3', 'kitchen', kitchen, kitchenStar);
+
+    const years = effectiveYear(input.birthYear, input.ipchun);
+    const sexes = input.sex === 'both' ? ['male', 'female'] : [input.sex];
+
+    const reports = sexes.map((sex) => {
+      const guas = years.map((y) => guaDirection(y, sex));
+      const problem = placeProblem([['door', door]]);
+      const stars = [];
+      door.dirs.forEach((d) => guas.forEach((g) => stars.push(star(g, d))));
+      let why = 'boundary';
+      if (guas.length > 1) why = heading.boundary ? 'boundary_and_ipchun' : 'ipchun';
+      const r1 = makeVerdict('R1', stars, problem || why,
+        { gua: guas.map((g) => DIRS[g].gua).join(' 또는 '), door: placeLabel(door), heading: heading.value, error: heading.error },
+        { guas, door });
+
+      const verdicts = [r1, r2, r3];
+      const luckMap = buildLuckMap(guas, heading, doorWall);
+      const personGroups = unique(guas.map((g) => DIRS[g].group));
+      return {
+        sex,
+        personGua: { years, guas, group: personGroups.length === 1 ? personGroups[0] : null },
+        houseGroup: house,
+        verdicts,
+        totalScore: scoreParts(verdicts).total,
+        goodCount: verdicts.filter((v) => v.luck === '길').length,
+        luckMap,
+        shapeSummary: shape,
+        remedies: buildRemedies(r1, r2, r3, guas, luckMap, input.cellMain, shape)
+      };
+    });
+
+    return { heading, doorWall, houseGroup: house, shape, irregularShape: !!input.irregularShape, reports };
+  }
+
+  /**
+   * 구매를 막아야 하는 이유. 비어 있으면 살 수 있다. (7.2)
+   * 판정 불가뿐 아니라 "길흉만" 나온 항목도 막는다. 방향이나 본명괘가 확정되지 않은 상태이고,
+   * PRD가 "방향이 불확실한 집의 배치안을 팔지 않는다"고 정했기 때문이다.
+   */
+  function purchaseBlocks(result) {
+    const blocks = [];
+    result.reports.forEach((report) => report.verdicts.forEach((v) => {
+      if (v.status === 'decided') return;
+      const found = blocks.find((b) => b.reason === v.reason);
+      if (!found) blocks.push({ reason: v.reason, rules: [v.rule_id] });
+      else if (!found.rules.includes(v.rule_id)) found.rules.push(v.rule_id);
+    }));
+    return blocks;
+  }
+
+  return {
+    DIRS, STARS, RULES, SHAPE_IDS, CENTER, CORNER_WALLS, DEFAULT_ERROR_DEG, MAX_ERROR_DEG, YEAR_MIN, YEAR_MAX,
+    houseGroup, kitchenStar, effectiveYear,
+    star, cellDirection, boundaryDistance, isBoundary, boundaryNeighbors, combineReadings,
+    guaNumber, guaDirection, resolveDoorWall,
+    validateInput, judgeShape, scoreParts, evaluate, purchaseBlocks
+  };
+});
+</script>
+<script>/*
+ * 풍수 집평가 문장 템플릿
+ *
+ * - 결과 화면의 문장은 모두 여기서 나온다. calc.js의 판정 기록을 정해진 문장에 끼워 넣기만 한다.
+ * - 문체: 해요체, 한 문장에 한 정보. 겁주는 말, 효능 보장, 사라/사지 마라를 쓰지 않는다. (PRD 6.3)
+ * - 문장 함수는 문장 배열을 돌려준다. 화면에 넣을 때의 HTML 처리는 app.js가 맡는다.
+ */
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./calc.js'));
+  else root.FengshuiTemplates = factory(root.FengshuiCalc);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Calc) {
+  'use strict';
+
+  const { DIRS } = Calc;
+
+  /**
+   * [LLM 다듬기 자리표시] 지금은 원문을 그대로 돌려준다. 외부 호출은 없다.
+   * 나중에 붙인다면 이 함수만 바꾼다. 조건은 두 가지다.
+   *   1. 판정, 숫자, 방위, 별 이름, 출처를 바꾸거나 새로 만들지 않는다.
+   *   2. 같은 입력이면 같은 문장이 나오도록 다듬은 문장을 고정해 둔다.
+   */
+  function polish(text) {
+    return text;
+  }
+  const say = (...sentences) => sentences.filter(Boolean).map(polish);
+
+  // ── 조사 ──────────────────────────────────────────────────────────────
+
+  function hasBatchim(word) {
+    const code = word.charCodeAt(word.length - 1) - 0xac00;
+    return code >= 0 && code < 11172 && code % 28 !== 0;
+  }
+  const josa = (word, withBatchim, without) => word + (hasBatchim(word) ? withBatchim : without);
+  const topic = (word) => josa(word, '은', '는');
+  const and = (word) => josa(word, '과', '와');
+  const be = (word) => josa(word, '이에요', '예요');
+
+  const unique = (list) => list.filter((x, i) => list.indexOf(x) === i);
+  const dirNames = (dirs) => dirs.map((d) => DIRS[d].name).join('·');
+
+  // ── 고지 (지시문과 PRD의 문구를 그대로 쓴다) ─────────────────────────────
+
+  const NOTICE_START = '전통 이론 기반 참고 자료이며, 계약과 이사는 본인이 결정합니다';
+  const NOTICE_RESULT = '전통 이론 기반 참고 자료입니다. 계약과 이사의 최종 판단은 본인에게 있습니다.';
+
+  // ── 출처 (PRD 13절) ───────────────────────────────────────────────────
+
+  const PAPER = '천인호, 「양택풍수의 택지론과 현대적 의미」, 『한국민족문화』 77, 2020';
+  const FROM_PAPER = '논문에 실린 한문 원문을 확인했어요. 원전 책은 직접 보지 못했어요.';
+  const SOURCES = {
+    S1: { name: '『유설』·『양택십서』·『산림경제』의 네 방향 땅 모양', via: PAPER + ', 440~443쪽', level: '원문', check: FROM_PAPER },
+    S2: { name: '『산림경제』 「복거」의 배산임수', via: PAPER + ', 450쪽', level: '원문', check: FROM_PAPER },
+    S3: { name: '『유설』·『산림경제』 등의 전저후고', via: PAPER + ', 456쪽', level: '원문', check: FROM_PAPER },
+    S4: { name: '산과 물, 앞의 트임에 대한 현대적 해석', via: PAPER + ', 459~460쪽', level: '논문 해석', check: '원전이 아니라 논문 저자의 해석이에요.' },
+    S5: { name: '『산림경제』의 충파(정면으로 오는 길)', via: PAPER + ', 452~453쪽', level: '원문', check: FROM_PAPER },
+    S6: { name: '양택삼요의 문·주·조 배합', via: '한국민족문화대백과사전 「양택」', level: '2차 자료', check: '백과사전으로 확인했어요. 원전과 대조하지 못했어요.' },
+    S7: { name: '『양택삼요』의 한계에 대한 연구', via: '박정해, 「『양택삼요』의 논리구성과 한계」, 『역사와 융합』, 2024', level: '초록', check: '논문 초록만 확인했어요.' },
+    S8: { name: '『팔택명경』의 대문 규칙과 옮기는 순서', via: '『팔택명경』을 인용한 블로그 글', level: '2차 자료', check: '검색 결과로만 확인했어요. 원전과 대조하지 못했어요.' },
+    S9: { name: '팔택 8방위 표', via: '대기원(大紀元)에 실린 8방위 표', level: '2차 자료', check: '표를 직접 읽었어요. 원전과 대조하지 못했어요.' },
+    S10: { name: '본명괘 남녀 공식', via: '봉황망(鳳凰網)에 실린 글', level: '2차 자료', check: '원전과 대조하지 못했어요.' },
+    S11: { name: '여덟 별의 순서', via: '중국어권 팔택 해설 글', level: '2차 자료', check: '검색 요약으로만 확인했어요. 원래 글은 찾지 못했어요.' },
+    S12: { name: '순위합 가중 방식', via: 'Decision Analysis, 2022', level: '2차 자료', check: '검색 결과로만 확인했어요.' }
+  };
+  const sourceLine = (id) => `${SOURCES[id].name}: ${SOURCES[id].via} (${SOURCES[id].level})`;
+
+  // ── 판정 문장 ─────────────────────────────────────────────────────────
+
+  const RULE_NAME = { R1: '현관', R2: '안방', R3: '부엌' };
+  const SEX_NAME = { male: '남자 기준', female: '여자 기준' };
+  const KITCHEN_CAVEAT = '다른 기준에서는 반대로 볼 수 있어요.';
+
+  /** 결과 맨 위 한 줄. 모두 판정 불가일 때 "0개가 길방"이라고 쓰면 흉으로 읽히므로 따로 쓴다. */
+  function headline(report) {
+    if (report.verdicts.every((v) => v.status === 'undecided')) return polish('지금 입력으로는 판정할 수 없어요');
+    return polish(`${report.verdicts.length}개 항목 중 ${report.goodCount}개가 길방이에요`);
+  }
+
+  /** 카드 오른쪽 표시. */
+  function verdictTag(v) {
+    if (v.status === 'undecided') return { text: '판정 불가', kind: 'na' };
+    const kind = v.luck === '길' ? 'good' : 'bad';
+    if (v.status === 'luck_only') return { text: `${v.luck} · 점수 없음`, kind };
+    return { text: `${v.luck} · ${v.star} ${v.score}점`, kind };
+  }
+
+  // 별 이름은 카드에서 한 번 한자를 함께 적고 바로 쉬운 말로 푼다.
+  // 뜻풀이는 점수표에서 몇 번째인지만 말한다. 좋은 일이나 나쁜 일을 뜻하는 것처럼 쓰지 않는다.
+  const STAR_INFO = {
+    생기: { hanja: '生氣', note: '여덟 별 가운데 점수가 가장 높아요.' },
+    천의: { hanja: '天醫', note: '생기 다음으로 점수가 높아요.' },
+    연년: { hanja: '延年', note: '생기 다음으로 점수가 높아요.' },
+    복위: { hanja: '伏位', note: '길한 별 가운데 점수가 가장 낮아요.' },
+    화해: { hanja: '禍害', note: '흉한 별 가운데 점수가 가장 높아요.' },
+    육살: { hanja: '六殺', note: '흉한 별 가운데 점수가 두 번째로 높아요.' },
+    오귀: { hanja: '五鬼', note: '절명 다음으로 점수가 낮아요.' },
+    절명: { hanja: '絶命', note: '여덟 별 가운데 점수가 가장 낮아요.' }
+  };
+  const starLine = (star) => say(`${star}(${STAR_INFO[star].hanja})${hasBatchim(star) ? '은' : '는'} ${STAR_INFO[star].note}`);
+
+  /** 무엇을 넣고 나온 결과인지 한 줄로 적는다. */
+  function inputSummary(input) {
+    const dir = (deg) => DIRS[Math.round(deg / 45) % 8].name;
+    const door = input.heading === null ? '현관 방향 모름'
+      : input.headingSource === 'manual' ? `현관 ${dir(input.heading)}쪽(직접 선택)` : `현관 ${input.heading}도`;
+    const sex = { male: '남자', female: '여자', both: '남녀 모두' }[input.sex];
+    const early = { before: '입춘 전 출생', after: '입춘 후 출생', unknown: '입춘 전후 모름' }[input.ipchun];
+    return polish([door, `${input.birthYear}년생`, early, sex].filter(Boolean).join(' · '));
+  }
+
+  const PLACE_NAME = { door: '현관', main: '안방', kitchen: '부엌' };
+  function placeSentence(slot, place) {
+    const name = PLACE_NAME[slot];
+    if (place.state === 'ok') {
+      const where = unique(place.dirs).map((d) => `${DIRS[d].name}쪽(${DIRS[d].gua})`).join(' 또는 ');
+      return `${topic(name)} ${where}이에요.`;
+    }
+    if (place.state === 'center') return `${topic(name)} 중궁(집 한가운데 칸)에 있어요.`;
+    if (place.state === 'unknown') return `${name} 위치를 모른다고 답했어요.`;
+    if (place.state === 'no_heading') return slot === 'door' ? '현관 방향을 모른다고 답했어요.' : null;
+    return `현관 자리를 알아야 ${name} 방위를 계산할 수 있어요.`;
+  }
+
+  /** 근거 1줄: 입력값. who는 성별을 둘 다 볼 때만 넣는다. */
+  function inputText(v, who) {
+    const d = v.detail;
+    if (v.rule_id === 'R1') {
+      const guas = unique(d.guas.map((g) => DIRS[g].gua));
+      const owner = who ? who + ' 본명괘는' : '내 본명괘는';
+      return say(placeSentence('door', d.door), `${owner} ${be(guas.join(' 또는 '))}.`);
+    }
+    const slot = v.rule_id === 'R2' ? 'main' : 'kitchen';
+    return say(placeSentence('door', d.door), placeSentence(slot, d[slot]));
+  }
+
+  const RULE_QUESTION = {
+    R1: '현관이 본명괘의 길방에 있는지 봐요.',
+    R2: '안방이 현관과 같은 무리인지 봐요.',
+    R3: '부엌이 현관과 같은 무리인지 봐요.'
+  };
+
+  /** 근거 2줄: 이론 규칙. */
+  function ruleText(v) {
+    const question = RULE_QUESTION[v.rule_id];
+    if (v.status === 'undecided') return say(question, '지금 입력으로는 이 규칙을 적용할 수 없어요.');
+    if (v.status === 'luck_only') {
+      return say(question, '가능한 경우를 모두 계산했어요.',
+        `어느 경우든 전통 규칙에 ${v.luck === '길' ? '맞는' : '어긋나는'} 배치예요.`, '별 이름과 점수는 정할 수 없어요.');
+    }
+    const d = v.detail;
+    const base = v.rule_id === 'R1' ? d.guas[0] : d.door.dirs[0];
+    const target = v.rule_id === 'R1' ? d.door.dirs[0] : d[v.rule_id === 'R2' ? 'main' : 'kitchen'].dirs[0];
+    const a = DIRS[base];
+    const b = DIRS[target];
+    let compare;
+    if (base === target) compare = [`두 괘가 모두 ${be(a.gua)}.`, `${topic(a.gua)} ${a.group} 무리예요.`];
+    else if (a.group === b.group) compare = [`${and(a.gua)} ${topic(b.gua)} 모두 ${a.group} 무리예요.`];
+    else compare = [`${topic(a.gua)} ${a.group} 무리예요.`, `${topic(b.gua)} ${b.group} 무리예요.`, '두 무리가 서로 달라요.'];
+    return say(question, ...compare,
+      `8방위 표에서 ${v.star}에 해당해요.`,
+      `${topic(v.star)} ${v.luck === '길' ? '길한' : '흉한'} 쪽 별이에요.`,
+      `종합 점수에는 ${v.weight}배로 들어가요.`);
+  }
+
+  // 판정 불가와 "길흉만"의 이유, 해결 방법, 고치러 갈 입력 단계(이유가 둘이면 단계도 둘). (PRD 5.9)
+  const REASONS = {
+    boundary: {
+      why: ['현관 방향이 두 방위의 경계에 있어요.', '어느 쪽인지 확정할 수 없어요.'],
+      fix: ['방향을 다시 재 주세요.', '지도에서 각도를 재서 적는 방법도 있어요.'], steps: ['heading']
+    },
+    ipchun: {
+      why: ['입춘 전후를 몰라서 본명괘가 두 가지예요.'],
+      fix: ['태어난 해의 입춘 시각을 달력에서 확인해 주세요.'], steps: ['birth']
+    },
+    boundary_and_ipchun: {
+      why: ['현관 방향이 두 방위의 경계에 있어요.', '입춘 전후도 몰라서 본명괘가 두 가지예요.'],
+      fix: ['방향을 다시 재 주세요.', '태어난 해의 입춘 시각도 확인해 주세요.'], steps: ['heading', 'birth']
+    },
+    heading_missing: {
+      why: ['현관 방향을 모른다고 답했어요.', '방향을 모르면 방위를 계산할 수 없어요.'],
+      fix: ['현관 앞에서 방향을 재 주세요.'], steps: ['heading']
+    },
+    door_center: {
+      why: ['현관이 중궁(집 한가운데 칸)에 있어요.', '중궁에는 방위가 없어요.'],
+      fix: ['집을 감싸는 사각형을 다시 잡아 주세요.', '현관은 보통 가장자리 칸에 들어와요.'], steps: ['plan']
+    },
+    main_center: {
+      why: ['안방이 중궁(집 한가운데 칸)에 있어요.', '중궁에는 방위가 없어요.'],
+      fix: ['침대가 놓인 자리를 기준으로 다시 찍어 주세요.'], steps: ['plan']
+    },
+    kitchen_center: {
+      why: ['부엌이 중궁(집 한가운데 칸)에 있어요.', '중궁에는 방위가 없어요.'],
+      fix: ['가스레인지나 인덕션 자리를 기준으로 다시 찍어 주세요.'], steps: ['plan']
+    },
+    door_unknown: { why: ['현관 위치를 모른다고 답했어요.'], fix: ['평면도에서 현관 자리를 확인해 주세요.'], steps: ['plan'] },
+    main_unknown: { why: ['안방 위치를 모른다고 답했어요.'], fix: ['평면도에서 안방 자리를 확인해 주세요.'], steps: ['plan'] },
+    kitchen_unknown: { why: ['부엌 위치를 모른다고 답했어요.'], fix: ['평면도에서 부엌 자리를 확인해 주세요.'], steps: ['plan'] }
+  };
+  const reasonText = (code) => say(...REASONS[code].why);
+  const fixText = (code) => say(...REASONS[code].fix);
+  const fixSteps = (code) => REASONS[code].steps;
+
+  /** 본명괘와 집의 무리. 점수와 같은 사실이라 따로 채점하지 않는다. (PRD 5.6) */
+  function groupText(report) {
+    const p = report.personGua;
+    const guas = unique(p.guas.map((g) => DIRS[g].gua)).join(' 또는 ');
+    const year = p.years.length > 1
+      ? `${p.years.join('년과 ')}년을 모두 계산했어요.`
+      : `태어난 해는 ${p.years[0]}년으로 계산했어요.`;
+    const person = [`본명괘는 ${be(guas)}.`].concat(p.group
+      ? [`${p.group} 무리에 들어가요.`, `이런 사람을 ${p.group}사명이라고 불러요.`]
+      : ['어느 무리인지는 정할 수 없어요.']);
+    const h = report.houseGroup;
+    const house = h.group
+      ? [`집은 ${h.group}사택이에요.`, `${h.basis} 방위가 ${h.group} 무리라서 그렇게 불러요.`]
+      : [`${h.basis} 방위를 정하지 못해서 집의 무리도 정할 수 없어요.`];
+    return say(year, ...person, ...house);
+  }
+
+  // ── 결과 위쪽 표시 ─────────────────────────────────────────────────────
+
+  function flags(result) {
+    const out = [];
+    const h = result.heading;
+    if (h.unverified) out.push('방향 직접 선택, 오차 확인 안 됨');
+    if (h.boundary) out.push('방위 경계에 가까운 각도라 종합 점수를 내지 않아요');
+    if (h.source === 'map') out.push('지도의 북쪽과 나침반의 북쪽은 조금 달라요. 아직 이 차이를 보정하지 않았어요');
+    if (result.irregularShape) out.push('집 모양 때문에 중심이 다를 수 있어요');
+    return out.map(polish);
+  }
+
+  // ── 형세 (PRD 5.10) ───────────────────────────────────────────────────
+
+  const SHAPE_GUIDE = say('앞은 거실 큰 창이 난 쪽이에요.', '뒤는 그 반대쪽이에요.', '왼쪽과 오른쪽은 집 안에서 앞을 볼 때 기준이에요.');
+  const SHAPE_MANUAL = polish('앱이 자동으로 분석하지 않아요. 직접 보고 답해 주세요.');
+  const SHAPE = {
+    f1: {
+      name: '뒤의 언덕', question: '집 뒤에 산이나 언덕, 더 높은 건물이 있나요?',
+      rule: ['뒤에 언덕이 있으면 현무(뒤쪽 땅)를 갖췄다고 봐요.'], meaning: ['뒤가 북쪽이면 겨울 찬바람을 막아 준다고 풀이해요.']
+    },
+    f2: {
+      name: '앞의 트임', question: '집 앞이 트여 있나요? 앞에 물이나 공원, 넓은 공터가 있으면 예를 골라 주세요.',
+      rule: ['앞에 못이 있으면 주작(앞쪽 땅)을 갖췄다고 봐요.'], meaning: ['앞이 트이면 햇빛이 잘 들고 전망이 좋다고 풀이해요.']
+    },
+    f3: {
+      name: '땅의 높낮이', question: '땅이 앞은 낮고 뒤는 높은가요?',
+      rule: ['앞이 낮고 뒤가 높은 땅을 전저후고라고 해요.'], meaning: ['빗물이 집 앞으로 빠지는 땅으로 풀이해요.', '이 풀이는 서비스가 정했어요.']
+    },
+    f4: {
+      name: '왼쪽 물길, 오른쪽 길', question: '왼쪽에 물길이 있거나 오른쪽에 긴 길이 있나요?',
+      rule: ['왼쪽에 흐르는 물을 청룡(왼쪽 땅)이라고 해요.', '오른쪽에 긴 길을 백호(오른쪽 땅)라고 해요.'], meaning: ['물과 길이 가까운 자리로 풀이해요.']
+    },
+    f5: {
+      name: '정면으로 오는 길', question: '도로가 집을 향해 똑바로 뻗어 있나요? T자나 Y자 길 끝에 있는 집이 그래요.',
+      rule: ['정면으로 곧장 오는 길을 충파라고 해요.', '전통 규칙에서는 피하는 자리예요.'], meaning: ['전조등 빛과 소음이 들어오기 쉬운 자리로 풀이해요.']
+    }
+  };
+  const SHAPE_STATE = {
+    met: { text: '충족', kind: 'good' },
+    unmet: { text: '어긋남', kind: 'bad' },
+    na: { text: '해당 없음', kind: 'na' },
+    undecided: { text: '판정 불가', kind: 'na' }
+  };
+  const ANSWER = { yes: '예', no: '아니오', unknown: '모름' };
+
+  /** 충족, 해당 없음, 모름을 더하면 늘 5문항이 된다. 센 문항이 없어도 답한 문항이 있으면 "없다"고 하지 않는다. */
+  function shapeSummary(shape) {
+    if (shape.undecided === shape.items.length) return say('주변 형세는 판정하지 않았어요.', '다섯 문항 모두 모름으로 남아 있어요.', '방위 점수와는 상관없어요.');
+    return say(
+      shape.checked ? `확인한 ${shape.checked}개 중 ${shape.met}개를 충족해요.` : null,
+      shape.na ? `${shape.na}개는 해당하지 않아서 세지 않았어요.` : null,
+      shape.undecided ? `${shape.undecided}개는 답을 몰라서 판정하지 않았어요.` : null,
+      '방위 점수에는 넣지 않아요.'
+    );
+  }
+
+  const BAESAN = say('뒤의 언덕과 앞의 물을 함께 갖춘 배치를 배산임수라고 해요.', '『산림경제』가 뛰어난 곳으로 꼽은 배치예요.');
+
+  // ── 비보 처방 (PRD 5.11) ──────────────────────────────────────────────
+
+  const CELL_NAME = ['왼쪽 위', '위', '오른쪽 위', '왼쪽', '한가운데', '오른쪽', '왼쪽 아래', '아래', '오른쪽 아래'];
+  const FREE = '돈이 들지 않아요. 지금 있는 것으로 할 수 있어요.';
+
+  const B1_EFFECT = {
+    r2_good: ['옮기면 안방 항목이 길로 바뀌어요.', '길방이 현관과 같은 무리이기 때문이에요.'],
+    r2_bad: ['이 처방은 본명괘만 기준으로 삼아요.', '옮기면 안방 항목은 흉으로 계산돼요.',
+      '길방이 현관과 다른 무리이기 때문이에요.', '두 기준이 엇갈리니 참고만 해 주세요.'],
+    unknown: ['현관 판정을 확정하지 못했어요.', '그래서 안방 항목이 어떻게 바뀔지 알 수 없어요.']
+  };
+
+  /** 처방 하나를 { title, lines: [이름, 문장 배열][] }로 바꾼다. */
+  function remedyText(r) {
+    const wrap = (title, ...lines) => ({ title: polish(title), lines, source_ids: r.source_ids });
+    if (r.id === 'B1' && r.kind === 'undecided') {
+      return wrap('잠자리 처방은 아직 정할 수 없어요',
+        ['이유', say('본명괘가 두 가지라 길방을 정할 수 없어요.')],
+        ['해결 방법', say('입춘 전후를 확인하면 볼 수 있어요.')]);
+    }
+    if (r.id === 'B1' && r.kind === 'keep') {
+      return wrap('잠자리는 그대로 두기',
+        ['처방', say('안방이 이미 본명괘의 길방에 있어요.', '방을 옮기지 않아도 돼요.')],
+        ['참고', say('안방 항목이 흉인 까닭은 현관과 무리가 다르기 때문이에요.')],
+        ['근거', say('대문을 고치기 어려우면 방을 본다는 순서를 따랐어요.')]);
+    }
+    if (r.id === 'B1') {
+      const starred = r.targets[0].star !== null;
+      const list = starred
+        ? r.targets.map((t) => `${DIRS[t.dir].name}쪽(${t.star})`).join(', ')
+        : dirNames(r.targets.map((t) => t.dir)) + '쪽';
+      return wrap('잠자리를 길방으로 옮기기',
+        ['처방', say('본명괘의 길방에 있는 방으로 잠자리를 옮겨 보세요.', `길방은 ${list}이에요.`,
+          starred ? '앞에 적은 방위부터 살펴보세요.' : null,
+          r.cells.length ? `격자에서는 ${r.cells.map((c) => CELL_NAME[c]).join(', ')} 칸이에요.` : null)],
+        ['바뀌는 점', say(...B1_EFFECT[r.effect])],
+        ['비용', say(FREE)],
+        ['근거', say('대문을 고치기 어려우면 방을 본다는 순서를 따랐어요.')]);
+    }
+    if (r.id === 'B2') {
+      return wrap('방을 옮기기 어려울 때',
+        ['처방', say('지금 방 안에서 침대를 길방 쪽 벽으로 옮겨 보세요.',
+          `길방은 방 한가운데에서 볼 때 ${dirNames(r.targets.map((t) => t.dir))}쪽이에요.`,
+          '창문과 대피 공간, 완강기 앞은 막지 말아 주세요.')],
+        ['비용', say(FREE)],
+        ['근거', say('방도 어려우면 잠자리를 본다는 순서를 따랐어요.','집 전체 규칙을 방 하나에 적용한 것은 서비스가 정한 방식이에요.')]);
+    }
+    if (r.id === 'B3') {
+      return wrap('정면으로 길이 올 때',
+        ['처방', say('길 쪽 창에 있는 커튼을 쳐 보세요.', '침대와 책상은 그 창에서 떼어 놓아 보세요.')],
+        ['비용', say(FREE)],
+        ['근거', say('『산림경제』는 정면으로 오는 길을 피하는 자리로 봐요.', '빛과 소음을 줄이는 방법은 서비스가 정했어요.')]);
+    }
+    if (r.id === 'B4') {
+      return wrap('뒤가 비어 있을 때',
+        // 창문, 대피 공간, 완강기를 막는 처방은 금지다. (PRD 5.11)
+        ['처방', say('집에 있는 화분을 뒤쪽 창가로 옮겨 보세요.', '창문을 여닫는 데 걸리지 않게 놓아 주세요.',
+          '대피 공간과 완강기 앞은 비워 주세요.', '화분이 없으면 하지 않아도 돼요.')],
+        ['비용', say(FREE)],
+        ['근거', say('『산림경제』는 갖추지 못한 쪽을 나무로 대신한다고 적었어요.', '원문에는 마당에 심는 나무로 나와요.', '화분으로 바꾼 것은 서비스가 정한 방식이에요.')]);
+    }
+    if (r.id === 'B5') {
+      return wrap('앞이 막혀 있을 때',
+        ['처방', say('큰 창 앞에 둔 짐과 가구를 치워 보세요.')],
+        ['비용', say(FREE)],
+        ['근거', say('앞이 트인 자리를 좋게 보는 규칙을 따랐어요.', '집 안에 적용한 것은 서비스가 정한 방식이에요.')]);
+    }
+    return wrap('부엌은 처방 없음',
+      ['이유', say('부엌은 옮기기 어려워요.', '원전끼리 기준도 달라요.', '근거가 부족한 처방은 내지 않아요.')]);
+  }
+  const NO_REMEDY = polish('지금 입력에서는 바꿔 볼 항목이 없어요.');
+  const FIRST_REMEDY = polish('하나만 고른다면 맨 위 처방부터 해 보세요.');
+
+  // ── 설명, 한계 ────────────────────────────────────────────────────────
+
+  const TERMS = [
+    ['본명괘(本命卦)', '태어난 해와 성별로 정하는 괘예요.'],
+    ['길(吉)과 흉(凶)', '전통 규칙에 맞으면 길, 어긋나면 흉이라고 해요.'],
+    ['길방(吉方)', '전통 규칙에서 맞는다고 보는 방위예요.'],
+    ['동 무리, 서 무리', '북·동·동남·남은 동 무리예요. 서북·서남·동북·서는 서 무리예요.'],
+    ['복위, 절명 같은 별 이름', '방위에 붙인 전통 이름이에요. 앞으로 일어날 일을 뜻하지 않아요.'],
+    ['중궁(中宮)', '집 한가운데 칸이에요. 방위가 없어서 판정하지 않아요.'],
+    ['비보(裨補)', '배치를 바꿔 어긋난 점을 보완하는 방법이에요.']
+  ];
+
+  const SCORE_GUIDE = say(
+    '점수 숫자는 원전에 없어요.', '서비스가 정한 값이에요.',
+    '현관은 3, 안방은 2, 부엌은 1의 비중으로 평균을 내요.',
+    '여덟 별이 고르게 나온다고 보면 평균은 52.5점이에요.', '50점대면 중간쯤이에요.'
+  );
+  const SUM_GUIDE = say('막대 길이는 비중이에요.', '색을 채운 만큼이 점수예요.');
+  const SUM_NONE = say('세 항목을 모두 확정해야 종합 점수를 내요.', '나머지 항목만으로 평균을 내면 점수가 부풀 수 있어요.');
+  const MAP_GUIDE = say('이 지도는 본명괘만 봐요.', '안방과 부엌 판정은 현관과 짝지어 봐요.', '그래서 지도와 판정이 다를 수 있어요.');
+
+  const LIMITS = [
+    { text: say('점수와 가중치는 서비스가 정한 값이에요.', '원전에는 길흉과 순서만 있어요.'), source_ids: ['S11', 'S12'] },
+    { text: say('동사택과 서사택은 현관을 기준으로 정했어요.', '집의 좌(집이 등진 방향)로 정하는 설명도 있어요.', '기준을 바꾸면 결과가 달라질 수 있어요.'), source_ids: ['S6', 'S8'] },
+    { text: say('부엌은 현관과의 배합으로 봤어요.', '부엌을 흉방에 두라는 설명도 있어요.', '그 기준에서는 부엌 결과가 반대로 나와요.'), source_ids: ['S6', 'S9'] },
+    { text: say('『양택삼요』를 비판한 연구도 있어요.', '재는 위치와 안방·부엌의 기준이 일정하지 않다는 지적이에요.'), source_ids: ['S7'] },
+    { text: say('본명괘의 한 해는 입춘에 시작한다고 봤어요.', '이 기준은 원전에서 아직 확인하지 못했어요.'), source_ids: ['S10'] },
+    { text: say('집은 똑같은 크기의 9칸으로 나눴어요.', '가로와 세로가 많이 다른 집은 결과가 다를 수 있어요.', '이 방식은 서비스가 정했어요.'), source_ids: [] }
+  ];
+  const LIMITS_FREE = say('효능을 보장하지 않아요.', '현대 과학으로 확인된 평가가 아니에요.', '불안이 크고 일상이 힘들면 전문 상담을 받아 보세요.');
+
+  const DECIDE = polish('결정은 가격·교통·집 상태와 함께 직접 해 주세요.');
+  const SAME_RESULT = polish('같은 입력이면 항상 같은 결과가 나와요.');
+
+  // ── 나침반 측정 ───────────────────────────────────────────────────────
+
+  const SENSE = {
+    off: say('세 번 재서 평균을 내요.', '값이 오지 않으면 아래에서 직접 골라 주세요.'),
+    asking: say('나침반 값을 기다리고 있어요.', '권한을 물으면 허용을 눌러 주세요.'),
+    how: say('문을 등지고 서서 폰을 눕혀 주세요.', '폰 윗부분이 앞을 향하게 해 주세요.', '철문 바로 앞에서는 값이 흔들릴 수 있어요.'),
+    retry: say('세 값의 차이가 너무 커요.', '자리를 조금 옮겨 처음부터 다시 재 주세요.'),
+    tilted: polish('폰을 조금 더 눕혀 주세요.'),
+    stale: polish('새 값이 아직 오지 않았어요. 잠시 뒤에 다시 눌러 주세요.'),
+    fail: {
+      denied: say('방향 센서를 쓸 권한이 없어요.', '아래에서 방향을 직접 골라 주세요.'),
+      silent: say('이 기기에서는 나침반 값을 받지 못했어요.', '아래에서 방향을 직접 골라 주세요.'),
+      unsupported: say('이 브라우저는 방향 센서를 지원하지 않아요.', '아래에서 방향을 직접 골라 주세요.'),
+      giveup: say('여러 번 재도 값이 흔들려요.', '이 값은 쓰지 않을게요.', '지도에서 각도를 재거나 8방위로 골라 주세요.')
+    }
+  };
+
+  // ── 예시 집 ───────────────────────────────────────────────────────────
+
+  const EXAMPLE = {
+    badge: '예시 집',
+    text: say('실제 집이 아니라 보여드리려고 만든 집이에요.', '점수와 판정은 실제 계산 결과예요.')
+  };
+
+  // ── 잠금과 상품 ───────────────────────────────────────────────────────
+  // 유료 안내 문구는 결과와 상관없이 같다. 가격과 잠금 범위는 app.js의 PAYWALL에 있다.
+
+  const LOCK = {
+    evidence: { title: '판정 근거와 출처', text: '항목마다 적용한 규칙과 출처를 적어 두었어요.' },
+    remedies: { title: '비보 처방', text: '돈이 들지 않는 방법만 모았어요.' },
+    cta: '전체 리포트 알아보기',
+    same: '결제해도 점수와 판정은 바뀌지 않아요.',
+    blockedTitle: '지금은 구매할 수 없어요',
+    blockedText: '확정하지 못한 항목이 있어요. 불확실한 결과는 팔지 않아요.'
+  };
+
+  // ── 같은 집을 되풀이해 잴 때 (PRD 10.2) ─────────────────────────────────
+  // PRD의 "같은 입력이면 결과는 바뀌지 않습니다"를 화면 문체에 맞춰 해요체로 적었다.
+  const REPEAT = {
+    title: '같은 입력이면 결과는 바뀌지 않아요',
+    text: (count) => say(`오늘 이 집을 ${count}번 쟀어요.`, '다시 재지 않아도 이 결과를 그대로 볼 수 있어요.'),
+    rest: polish('오늘은 이 집에 유료 안내를 띄우지 않아요.'),
+    blockedTitle: '아직 확정하지 못한 항목이 있어요'
+  };
+
+  const PRODUCTS = {
+    layout: {
+      name: '방별 배치안', scope: '집 1곳',
+      items: [
+        { text: '판정 근거, 출처, 비보 처방', ready: true },
+        { text: '나머지 방의 용도와 침대·책상 배치안', ready: false },
+        { text: '옮기는 순서', ready: false }
+      ]
+    },
+    compare: {
+      name: '후보 집 3곳 비교와 택일', scope: '집 3곳',
+      items: [
+        { text: '판정 근거, 출처, 비보 처방', ready: true },
+        { text: '집 3곳을 항목별로 나란히 놓은 비교표', ready: false },
+        { text: '이사 날짜 후보 정리', ready: false }
+      ],
+      note: '방별 배치안은 들어 있지 않아요.'
+    }
+  };
+  const DEMO = {
+    badge: '데모 화면',
+    pay: say('실제 결제가 아니에요.', '돈이 나가지 않아요.', '카드 정보도 받지 않아요.'),
+    scope: say('데모에서는 두 상품 모두 지금 보고 있는 집의 전체 리포트만 열려요.', '준비 중인 항목은 아직 만들지 않았어요.'),
+    refund: say('환불 규정이 들어갈 자리예요.', '법률 확인을 마친 뒤에 정해요.')
+  };
+
+  return {
+    polish, josa, SOURCES, sourceLine, NOTICE_START, NOTICE_RESULT,
+    RULE_NAME, SEX_NAME, KITCHEN_CAVEAT,
+    headline, verdictTag, inputText, ruleText, reasonText, fixText, fixSteps, groupText, flags,
+    SHAPE, SHAPE_GUIDE, SHAPE_MANUAL, SHAPE_STATE, ANSWER, shapeSummary, BAESAN,
+    remedyText, NO_REMEDY, FIRST_REMEDY, CELL_NAME, STAR_INFO, starLine, inputSummary,
+    TERMS, SCORE_GUIDE, SUM_GUIDE, SUM_NONE, MAP_GUIDE, LIMITS, LIMITS_FREE, DECIDE, SAME_RESULT,
+    SENSE, EXAMPLE, LOCK, REPEAT, PRODUCTS, DEMO
+  };
+});
+</script>
+<script>/*
+ * 풍수 집평가 폰 나침반 읽기
+ *
+ * - 값을 지어내지 않는다. 북쪽을 기준으로 했다고 기기가 알려 준 값만 쓴다.
+ *   기준을 모르는 값, 정확도가 음수인 값, 오래된 값은 버린다. 그때는 직접 입력으로 넘어간다.
+ * - 읽은 각도는 폰 윗부분이 향한 쪽이다. 세 번 잰 값을 합치는 일은 calc.js의 combineReadings()가 맡는다.
+ * - 기기마다 자북인지 진북인지는 아직 확인하지 못했다. (PRD U5)
+ */
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.FengshuiCompass = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const MAX_TILT = 25; // 이보다 기울면 기록하지 않는다. 서비스가 정한 값이다
+  const WAIT_MS = 4000; // 이 시간 안에 쓸 수 있는 값이 없으면 직접 입력으로 넘긴다
+  const FRESH_MS = 1000; // 이보다 오래된 값은 기록하지 않는다
+  const EVENTS = ['deviceorientationabsolute', 'deviceorientation'];
+
+  /** 센서 이벤트 하나를 { heading, accuracy, flat }로 바꾼다. 쓸 수 없는 값이면 null이다. */
+  function readEvent(e) {
+    let heading = null;
+    let accuracy = null;
+    if (Number.isFinite(e.webkitCompassHeading)) {
+      // iOS. 정확도가 음수면 값을 믿을 수 없다는 뜻이다.
+      if (e.webkitCompassHeading < 0 || e.webkitCompassAccuracy < 0) return null;
+      heading = e.webkitCompassHeading % 360;
+      if (Number.isFinite(e.webkitCompassAccuracy)) accuracy = e.webkitCompassAccuracy;
+    } else if (e.absolute === true && Number.isFinite(e.alpha)) {
+      heading = (360 - (e.alpha % 360)) % 360; // alpha는 시계 반대 방향으로 커진다
+    }
+    if (heading === null) return null;
+    const flat = Number.isFinite(e.beta) && Number.isFinite(e.gamma) &&
+      Math.abs(e.beta) <= MAX_TILT && Math.abs(e.gamma) <= MAX_TILT;
+    return { heading, accuracy, flat };
+  }
+
+  /** 측정 버튼을 보여줄 기기인가. 실제로 값이 오는지는 재 봐야 안다. */
+  function supported(win) {
+    if (!('DeviceOrientationEvent' in win) || win.isSecureContext === false) return false;
+    return !win.matchMedia || win.matchMedia('(any-pointer: coarse)').matches;
+  }
+
+  /**
+   * 센서를 켜고 끈다.
+   * onLive: 쓸 수 있는 값이 처음 왔을 때, onReading: 값이 올 때마다, onFail: 'unsupported' | 'denied' | 'silent'
+   */
+  function create(win, on) {
+    let turn = 0; // 권한 창이 떠 있는 동안 껐다 켠 경우를 가려낸다
+    let timer = null;
+    let latest = null;
+
+    function handle(e) {
+      const r = readEvent(e);
+      if (!r) return;
+      const first = latest === null;
+      latest = Object.assign({ at: Date.now() }, r);
+      if (first) { win.clearTimeout(timer); on.onLive(); }
+      on.onReading(latest);
+    }
+    function stop() {
+      turn += 1;
+      win.clearTimeout(timer);
+      EVENTS.forEach((name) => win.removeEventListener(name, handle));
+      latest = null;
+    }
+    function fail(why) {
+      stop();
+      on.onFail(why);
+    }
+    function listen() {
+      EVENTS.forEach((name) => win.addEventListener(name, handle));
+      timer = win.setTimeout(() => fail('silent'), WAIT_MS);
+    }
+    /** iOS는 버튼을 누른 순간에만 권한을 물을 수 있다. 클릭 처리 안에서 바로 불러야 한다. */
+    function start() {
+      stop();
+      const mine = turn;
+      const Sensor = win.DeviceOrientationEvent;
+      if (!Sensor) { fail('unsupported'); return; }
+      if (typeof Sensor.requestPermission !== 'function') { listen(); return; }
+      let asked;
+      // 권한을 묻다가 바로 오류를 내는 브라우저에서도 "기다리는 중"에 멈추지 않고 직접 입력으로 넘어간다
+      try { asked = Promise.resolve(Sensor.requestPermission()); } catch (err) { fail('denied'); return; }
+      asked.then(
+        (answer) => { if (mine === turn) { if (answer === 'granted') listen(); else fail('denied'); } },
+        () => { if (mine === turn) fail('denied'); }
+      );
+    }
+    /** 방금 들어온 값. 오래됐으면 null이다. */
+    const current = () => (latest && Date.now() - latest.at <= FRESH_MS ? latest : null);
+
+    return { start, stop, current };
+  }
+
+  return { MAX_TILT, WAIT_MS, FRESH_MS, readEvent, supported, create };
+});
+</script>
+<script>/*
+ * 풍수 집평가 화면 흐름
+ *
+ * 시작 → 입력 3단계와 선택 문항 → 결과 미리보기 → 상품 → 결제 화면(데모) → 전체 리포트
+ * 예시 집은 #/example 아래에 따로 둔다. 사용자의 입력과 저장값을 건드리지 않는다.
+ *
+ * 구조: act()가 상태를 바꾸고, view()가 상태를 HTML 문자열로 바꾼다.
+ * 둘 다 DOM을 쓰지 않아서 Node로 시험할 수 있다. DOM은 boot()만 만진다.
+ */
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./calc.js'), require('./templates.js'), require('./compass.js'));
+  else root.FengshuiApp = factory(root.FengshuiCalc, root.FengshuiTemplates, root.FengshuiCompass);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Calc, T, Compass) {
+  'use strict';
+
+  /**
+   * [가정 교체 지점] 잠금 범위와 가격.
+   * - enabled를 false로 바꾸면 결제 화면 없이 전체 리포트가 바로 열린다.
+   * - locked의 항목을 false로 바꾸면 그 부분만 미리보기에서 무료로 보인다.
+   *   PRD D8(비보 무료)로 돌아가려면 remedies를 false로 바꾼다.
+   * - 잠긴 부분은 흐리게 가리는 것이 아니라 HTML에 아예 넣지 않는다.
+   */
+  const PAYWALL = {
+    enabled: true,
+    locked: { evidence: true, remedies: true },
+    products: [
+      { id: 'layout', price: 9900 },
+      { id: 'compare', price: 19900 }
+    ]
+  };
+
+  const STEPS = ['heading', 'plan', 'birth', 'shape'];
+  const REQUIRED_STEPS = 3; // 형세(shape)는 건너뛸 수 있어서 단계 수에 넣지 않는다
+  const RESULTS = ['preview', 'products', 'pay', 'report'];
+  const SCREENS = ['start', ...STEPS, ...RESULTS];
+  const PLACES = [
+    { key: 'cellDoor', name: '현관', mark: 'door', hint: '현관문 문짝의 한가운데를 찍어 주세요.' },
+    { key: 'cellMain', name: '안방', mark: 'main', hint: '안방의 한가운데를 찍어 주세요. 원룸이면 잠자리를 찍어 주세요.' },
+    { key: 'cellKitchen', name: '부엌', mark: 'kitchen', hint: '가스레인지나 인덕션이 놓인 자리를 찍어 주세요.' }
+  ];
+  const WALL_NAME = { top: '위쪽 벽', right: '오른쪽 벽', bottom: '아래쪽 벽', left: '왼쪽 벽' };
+  const MIN_AGE = 14; // PRD 9.2
+  const READINGS = 3; // 나침반은 세 번 잰다 (PRD FR-03)
+  const MAX_RETRIES = 2; // 다시 재기는 두 번까지 (PRD 5.2)
+  const REPEAT_LIMIT = 5; // 하루에 같은 집을 이만큼 재면 유료 안내를 숨긴다 (PRD 10.2)
+
+  // ── 상태 ──────────────────────────────────────────────────────────────
+
+  function newDraft() {
+    return {
+      headingSource: 'manual', heading: null, headingError: null, headingUnknown: false,
+      cellDoor: null, cellMain: null, cellKitchen: null, doorWall: null, irregularShape: false,
+      birthYear: null, bornEarly: null, ipchun: null, sex: null,
+      shape: { f1: 'unknown', f2: 'unknown', f3: 'unknown', f4: 'unknown', f5: 'unknown' }
+    };
+  }
+
+  /** 예시 집. PRD 5.12 예 1과 같은 집이다. 형세 답만 네 가지 상태가 다 나오게 골랐다. */
+  const EXAMPLE = Object.freeze(Object.assign(newDraft(), {
+    headingSource: 'compass', heading: 352,
+    cellDoor: 1, cellMain: 6, cellKitchen: 2,
+    birthYear: 1990, bornEarly: 'no', sex: 'male',
+    shape: Object.freeze({ f1: 'yes', f2: 'no', f3: 'unknown', f4: 'no', f5: 'no' })
+  }));
+
+  /** 저장소에서 읽은 값은 아는 값만 골라 쓰고, 서로 어긋나는 값은 버린다. */
+  function cleanDraft(raw) {
+    const d = newDraft();
+    if (!raw || typeof raw !== 'object') return d;
+    const pick = (key, allowed) => { if (allowed.includes(raw[key])) d[key] = raw[key]; };
+    pick('headingSource', ['compass', 'map', 'manual']);
+    pick('headingUnknown', [true, false]);
+    if (!d.headingUnknown && Number.isFinite(raw.heading) && raw.heading >= 0 && raw.heading < 360) d.heading = raw.heading;
+    // 직접 선택은 8방위 각도만 있다. 다른 값이면 경계각 검사를 피한 값이므로 버린다.
+    if (d.headingSource === 'manual' && d.heading !== null && d.heading % 45 !== 0) d.heading = null;
+    if (d.headingSource === 'compass' && d.heading !== null && Number.isFinite(raw.headingError) &&
+      raw.headingError >= Calc.DEFAULT_ERROR_DEG && raw.headingError <= Calc.MAX_ERROR_DEG) d.headingError = raw.headingError;
+    PLACES.forEach((p) => pick(p.key, [0, 1, 2, 3, 4, 5, 6, 7, 8, 'unknown']));
+    pick('doorWall', Calc.CORNER_WALLS[d.cellDoor] || []);
+    pick('irregularShape', [true, false]);
+    if (Number.isInteger(raw.birthYear) && raw.birthYear >= Calc.YEAR_MIN && raw.birthYear <= Calc.YEAR_MAX) d.birthYear = raw.birthYear;
+    pick('bornEarly', ['yes', 'no']);
+    if (d.bornEarly === 'yes') pick('ipchun', ['before', 'after', 'unknown']);
+    pick('sex', ['male', 'female', 'both']);
+    Calc.SHAPE_IDS.forEach((id) => {
+      if (raw.shape && ['yes', 'no', 'unknown'].includes(raw.shape[id])) d.shape[id] = raw.shape[id];
+    });
+    return d;
+  }
+
+  const newSensor = (status) => ({ status: status || 'off', readings: [], misses: 0, before: null });
+
+  /** 저장된 측정 횟수. 오늘 것이 아니거나 모양이 다르면 버리고 새로 센다. */
+  function cleanTries(raw, today) {
+    const tries = { day: today, counts: {} };
+    if (!raw || raw.day !== today || !raw.counts || typeof raw.counts !== 'object') return tries;
+    Object.keys(raw.counts).forEach((key) => {
+      const n = raw.counts[key];
+      if (/^[0-9a-f]{8}$/.test(key) && Number.isInteger(n) && n > 0) tries.counts[key] = n;
+    });
+    return tries;
+  }
+
+  /** today는 '2026-12-25'처럼 날짜를 적은 글자다. 상태는 시계를 직접 보지 않는다. */
+  function createState(saved, thisYear, today) {
+    const draft = cleanDraft(saved && saved.input);
+    const empty = PLACES.find((p) => draft[p.key] === null);
+    return {
+      screen: 'start',
+      agreed: !!(saved && saved.agreed === true),
+      draft,
+      paidFor: saved && /^[0-9a-f]{8}$/.test(saved.unlocked) ? saved.unlocked : null,
+      example: false, // 예시 집을 보는 중인가
+      examplePaid: false,
+      thisYear,
+      today: today || '',
+      tries: cleanTries(saved && saved.tries, today || ''), // 오늘 집마다 몇 번 쟀나
+      touched: false, // 마지막으로 센 뒤에 다시 재기 시작했나
+      placing: empty ? empty.key : 'cellDoor',
+      product: null,
+      error: null,
+      canSense: false, // 측정 버튼을 보여줄 기기인가. boot()가 정한다
+      sensor: newSensor(),
+      angleText: null, // 입력 중인 글자. 화면을 다시 그려도 지워지지 않게 둔다
+      yearText: null
+    };
+  }
+
+  /** 지금 화면이 보여줄 집. */
+  const draftOf = (state) => (state.example ? EXAMPLE : state.draft);
+
+  /** 화면 입력을 계산 코어의 입력으로 바꾼다. */
+  function toInput(d) {
+    return {
+      heading: d.headingUnknown ? null : d.heading,
+      headingSource: d.headingSource,
+      errorDeg: d.headingError === null ? Calc.DEFAULT_ERROR_DEG : d.headingError,
+      doorWall: d.cellDoor in Calc.CORNER_WALLS ? d.doorWall : null,
+      cellDoor: d.cellDoor, cellMain: d.cellMain, cellKitchen: d.cellKitchen,
+      birthYear: d.birthYear,
+      ipchun: d.bornEarly === 'yes' ? d.ipchun : null,
+      sex: d.sex,
+      shape: Object.assign({}, d.shape),
+      irregularShape: d.irregularShape
+    };
+  }
+
+  /** 글자를 8자리로 줄인다. 보안 장치가 아니다. 정적 파일이라 막을 수 없는 부분은 README에 적었다. */
+  function shorten(text) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < text.length; i += 1) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+    return (h >>> 0).toString(16).padStart(8, '0');
+  }
+  /** 입력 전체를 줄인 값. 어느 집의 잠금을 풀었는지 적어 두는 데 쓴다. */
+  const fingerprint = (draft) => shorten(JSON.stringify(toInput(draft)));
+
+  // ── 같은 집을 되풀이해 잴 때 (PRD 10.2) ─────────────────────────────────
+
+  /**
+   * 같은 집인지 가려내는 값. 문이 바라보는 방위와 격자 자리만 본다.
+   * 각도는 잴 때마다 조금씩 달라서 방위로 묶는다. 생년과 성별은 넣지 않는다.
+   */
+  function houseKey(draft) {
+    const result = Calc.evaluate(toInput(draft));
+    return shorten(JSON.stringify([result.heading.facings, result.doorWall, draft.cellDoor, draft.cellMain, draft.cellKitchen]));
+  }
+  /** 다시 재서 결과까지 온 것만 센다. 뒤로 가기나 새로고침, 버튼을 두 번 누른 것은 세지 않는다. */
+  function countMeasure(state) {
+    if (!state.touched || firstMissing(state)) return;
+    state.touched = false;
+    if (state.tries.day !== state.today) state.tries = cleanTries(null, state.today);
+    const key = houseKey(state.draft);
+    state.tries.counts[key] = (state.tries.counts[key] || 0) + 1;
+  }
+  /** 지금 집을 오늘 몇 번 쟀나. 입력이 다 차 있을 때만 부른다. */
+  function countToday(state) {
+    return state.tries.day === state.today ? state.tries.counts[houseKey(state.draft)] || 0 : 0;
+  }
+  /** 유료 안내를 쉬는 집인가. 예시 집은 세지 않는다. */
+  const resting = (state) => !state.example && countToday(state) >= REPEAT_LIMIT;
+
+  /** 상품은 집 1곳 기준이다. 결제한 입력과 지금 입력이 같을 때만 열린다. */
+  function isUnlocked(state) {
+    if (state.example) return state.examplePaid;
+    return state.paidFor !== null && state.paidFor === fingerprint(state.draft);
+  }
+  const isOpen = (state, part) => !PAYWALL.enabled || !PAYWALL.locked[part] || isUnlocked(state);
+
+  /** "352°", "352도", "352."처럼 적어도 읽는다. */
+  function parseAngle(text) {
+    const t = String(text).replace(/[°도\s]/g, '');
+    if (!/^\d{1,3}(\.\d*)?$/.test(t)) return null;
+    const n = Number(t);
+    if (n > 360) return null;
+    return n === 360 ? 0 : n;
+  }
+  function parseYear(text) {
+    const t = String(text).replace(/[년\s]/g, '');
+    return /^\d{4}$/.test(t) ? Number(t) : null;
+  }
+
+  /** 이 단계에서 더 필요한 입력. 없으면 null. */
+  function missing(state, step) {
+    const d = state.draft;
+    if (step === 'heading') {
+      if (d.headingUnknown || d.heading !== null) return null;
+      if (sensing(state)) return '방향을 세 번 기록하거나 아래에 각도를 적어 주세요.';
+      return d.headingSource === 'manual' ? '방향을 하나 골라 주세요.' : '0부터 360 사이의 각도를 적어 주세요.';
+    }
+    if (step === 'plan') {
+      const empty = PLACES.find((p) => d[p.key] === null);
+      if (empty) return `${empty.name} 자리를 찍어 주세요.`;
+      const walls = Calc.CORNER_WALLS[d.cellDoor];
+      return walls && !walls.includes(d.doorWall) ? '현관문이 난 벽을 골라 주세요.' : null;
+    }
+    if (step === 'birth') {
+      const max = state.thisYear - MIN_AGE;
+      if (d.birthYear === null || d.birthYear < Calc.YEAR_MIN || d.birthYear > max) {
+        return `태어난 해를 ${Calc.YEAR_MIN}부터 ${max} 사이로 적어 주세요.`;
+      }
+      if (!d.sex) return '성별을 골라 주세요.';
+      if (!d.bornEarly) return '1월 1일~2월 5일 사이에 태어났는지 골라 주세요.';
+      return d.bornEarly === 'yes' && !d.ipchun ? '입춘 전인지 후인지 골라 주세요. 모르면 모름을 골라 주세요.' : null;
+    }
+    return null;
+  }
+  const firstMissing = (state) => STEPS.find((s) => missing(state, s)) || null;
+
+  /** 갈 수 없는 화면이면 갈 수 있는 화면으로 바꾼다. */
+  function guard(state, screen) {
+    if (state.example) {
+      if (!RESULTS.includes(screen)) return 'preview';
+    } else {
+      if (!SCREENS.includes(screen) || !state.agreed || screen === 'start') return 'start';
+      const gap = firstMissing(state);
+      if (STEPS.includes(screen)) {
+        return gap && STEPS.indexOf(screen) > STEPS.indexOf(gap) ? gap : screen;
+      }
+      if (gap) return gap;
+    }
+    if (!PAYWALL.enabled) return 'report';
+    // 확정되지 않은 결과는 팔지 않는다. (PRD 7.2)
+    if (Calc.purchaseBlocks(Calc.evaluate(toInput(draftOf(state)))).length) return 'preview';
+    if (isUnlocked(state)) return 'report'; // 이미 연 리포트는 여러 번 재도 닫지 않는다
+    if (screen === 'report' || resting(state)) return 'preview';
+    if (screen === 'pay' && !state.product) return 'products';
+    return screen;
+  }
+
+  // ── 주소 ──────────────────────────────────────────────────────────────
+  // 내 집은 #/preview, 예시 집은 #/example, #/example/products처럼 쓴다.
+
+  function setExample(state, on) {
+    Object.assign(state, { example: on, examplePaid: false, product: null });
+  }
+  function pathOf(state, screen) {
+    if (!state.example) return screen;
+    return screen === 'preview' ? 'example' : 'example/' + screen;
+  }
+  /** 주소를 따라 화면을 바꾼다. 갈 수 없는 화면이면 고친 주소를 돌려준다. */
+  function visit(state, path) {
+    const found = /^example(?:\/(.*))?$/.exec(path);
+    if (!!found !== state.example) setExample(state, !!found);
+    if (sensing(state)) dropSensor(state, 'off');
+    state.error = null;
+    state.screen = guard(state, found ? found[1] || 'preview' : path);
+    return pathOf(state, state.screen);
+  }
+
+  // ── 동작 ──────────────────────────────────────────────────────────────
+
+  /** 센서를 쓰는 중인가. */
+  function sensing(state) {
+    return state.sensor.status === 'asking' || state.sensor.status === 'live';
+  }
+  /** 측정을 그만두면 재기 전의 답으로 돌아간다. 답이 없었으면 8방위 고르기를 보여준다. */
+  function dropSensor(state, status) {
+    const before = state.sensor.before;
+    if (before) {
+      const answered = before.heading !== null || before.headingUnknown;
+      Object.assign(state.draft, before, answered ? null : { headingSource: 'manual' });
+    }
+    state.sensor = newSensor(status);
+  }
+  /**
+   * 저장할 입력. 재는 동안에는 재기 전의 답을 저장한다.
+   * 재다가 탭을 닫아도 적어 둔 방향이 남고, 결제한 집의 리포트도 다시 열린다.
+   */
+  function draftToSave(state) {
+    return sensing(state) ? Object.assign({}, state.draft, state.sensor.before) : state.draft;
+  }
+
+  const INPUT_ACTIONS = {
+    method(state, val) {
+      const d = state.draft;
+      // 손으로 적은 각도만 나침반과 지도 사이에서 그대로 둔다. 8방위와 센서 값은 뜻이 달라서 지운다.
+      if (val !== d.headingSource && (val === 'manual' || d.headingSource === 'manual' || d.headingError !== null)) {
+        d.heading = null;
+        d.headingError = null;
+        state.angleText = null;
+      }
+      d.headingSource = val;
+      d.headingUnknown = false;
+      state.sensor = newSensor();
+    },
+    dir(state, val) {
+      Object.assign(state.draft, { headingSource: 'manual', heading: Number(val) * 45, headingError: null, headingUnknown: false });
+      state.sensor = newSensor();
+    },
+    angle(state, val) {
+      state.angleText = val;
+      Object.assign(state.draft, { heading: parseAngle(val), headingError: null, headingUnknown: false });
+      state.sensor = newSensor();
+    },
+    headingUnknown(state) {
+      Object.assign(state.draft, { headingUnknown: !state.draft.headingUnknown, heading: null, headingError: null });
+      state.angleText = null;
+      state.sensor = newSensor();
+    },
+    sense(state) {
+      const d = state.draft;
+      const before = { headingSource: d.headingSource, heading: d.heading, headingError: d.headingError, headingUnknown: d.headingUnknown };
+      Object.assign(d, { headingSource: 'compass', heading: null, headingError: null, headingUnknown: false });
+      state.angleText = null;
+      state.sensor = newSensor('asking');
+      state.sensor.before = before;
+    },
+    senseLive(state) { if (state.sensor.status === 'asking') state.sensor.status = 'live'; },
+    senseStop(state) { dropSensor(state, 'off'); },
+    senseFail(state, val) { dropSensor(state, val); },
+    /** 세 번 모이면 합친다. 값이 흩어지면 두 번까지 다시 재고, 그래도 안 되면 버린다. (PRD 5.2) */
+    senseRecord(state, val) {
+      const s = state.sensor;
+      const value = val === '' ? NaN : Number(val);
+      if (s.status !== 'live' || !Number.isFinite(value)) return;
+      s.readings.push(value);
+      if (s.readings.length < READINGS) return;
+      const result = Calc.combineReadings(s.readings);
+      if (result.steady) {
+        Object.assign(state.draft, { heading: result.heading, headingError: result.error });
+        state.sensor = newSensor('done');
+        return;
+      }
+      s.readings = [];
+      s.misses += 1;
+      if (s.misses > MAX_RETRIES) dropSensor(state, 'giveup');
+    },
+    cell(state, val) {
+      const d = state.draft;
+      const cell = val === 'unknown' ? 'unknown' : Number(val);
+      if (state.placing === 'cellDoor' && d.cellDoor !== cell) d.doorWall = null;
+      d[state.placing] = cell;
+      const next = PLACES.find((p) => d[p.key] === null);
+      if (next) state.placing = next.key;
+    },
+    wall(state, val) { state.draft.doorWall = val; },
+    irregular(state) { state.draft.irregularShape = !state.draft.irregularShape; },
+    year(state, val) { state.yearText = val; state.draft.birthYear = parseYear(val); },
+    sex(state, val) { state.draft.sex = val; },
+    early(state, val) {
+      state.draft.bornEarly = val;
+      if (val === 'no') state.draft.ipchun = null;
+    },
+    ipchun(state, val) { state.draft.ipchun = val; },
+    shape(state, val) {
+      const [id, answer] = val.split(':');
+      state.draft.shape[id] = answer;
+    }
+  };
+
+  /** 상태를 바꾼다. 다른 화면으로 가야 하면 화면 이름을 돌려준다. */
+  function act(state, name, val) {
+    state.error = null;
+    if (INPUT_ACTIONS[name]) {
+      state.touched = true;
+      INPUT_ACTIONS[name](state, val);
+      return null;
+    }
+    switch (name) {
+      case 'agree': state.agreed = !state.agreed; return null;
+      case 'placing': state.placing = val; return null;
+      case 'next': {
+        const step = STEPS.indexOf(state.screen);
+        state.error = missing(state, state.screen);
+        if (state.error) return null;
+        if (step === 0) state.touched = true; // 첫 단계부터 다시 밟으면 값이 그대로여도 다시 잰 것이다
+        if (step < STEPS.length - 1) return STEPS[step + 1];
+        countMeasure(state);
+        return 'preview';
+      }
+      case 'example': setExample(state, true); return 'preview';
+      case 'leave': setExample(state, false); return state.agreed ? 'heading' : 'start';
+      case 'product': state.product = val; return null;
+      case 'toPay':
+        if (!state.product) { state.error = '상품을 하나 골라 주세요.'; return null; }
+        return 'pay';
+      case 'demoPay': {
+        // 결제 화면을 보고 있고, 그 화면에 올 수 있는 상태일 때만 연다.
+        const allowed = guard(state, 'pay');
+        if (allowed !== 'pay' || state.screen !== 'pay') return allowed;
+        if (state.example) state.examplePaid = true;
+        else state.paidFor = fingerprint(state.draft);
+        return 'report';
+      }
+      case 'clear':
+        // 잰 횟수는 남긴다. 지우고 다시 재는 것도 되풀이다. 여기에는 생년과 성별이 들어 있지 않다.
+        Object.assign(state, createState(null, state.thisYear, state.today), { agreed: state.agreed, canSense: state.canSense, tries: state.tries });
+        return 'start';
+      case 'go': return val;
+      default: return null;
+    }
+  }
+
+  // ── HTML 조각 ─────────────────────────────────────────────────────────
+
+  const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
+  const lines = (sentences) => sentences.map(esc).join('<br>');
+  const won = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',') + '원';
+
+  const button = (action, val, label, cls) =>
+    `<button type="button" class="${cls}" data-act="${action}" data-val="${esc(val)}">${label}</button>`;
+  const chip = (action, val, label, on) =>
+    `<button type="button" class="chip${on ? ' on' : ''}" aria-pressed="${on ? 'true' : 'false'}" data-act="${action}" data-val="${esc(val)}">${esc(label)}</button>`;
+  const chips = (label, items) => `<div class="chips" role="group" aria-label="${esc(label)}">${items.join('')}</div>`;
+  const check = (action, on, label) =>
+    `<label class="check"><input type="checkbox" data-check="${action}"${on ? ' checked' : ''}><span>${esc(label)}</span></label>`;
+  const tag = (t) => `<span class="tag ${t.kind}">${esc(t.text)}</span>`;
+  const defs = (rows) => `<dl class="lines">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`;
+  const card = (title, right, body) => `<section class="card"><h3>${esc(title)}${right || ''}</h3>${body}</section>`;
+  const errorBox = (state) => `<p class="error" role="alert" id="error">${state.error ? esc(state.error) : ''}</p>`;
+  const foot = () => `<p class="foot">${esc(T.NOTICE_RESULT)}</p>`;
+  const heading = (html) => `<h2 tabindex="-1" id="title">${html}</h2>`;
+
+  function stepHead(step, title) {
+    const i = STEPS.indexOf(step);
+    const label = i < REQUIRED_STEPS ? `입력 ${i + 1} / ${REQUIRED_STEPS}` : '선택 문항';
+    const bars = STEPS.slice(0, REQUIRED_STEPS).map((s, n) => `<i class="${n <= i ? 'on' : ''}"></i>`).join('');
+    return `<div class="top">${button('go', i ? STEPS[i - 1] : 'start', '이전', 'link')}<span class="step">${label}</span></div>
+      <div class="steps" aria-hidden="true">${bars}</div>${heading(title)}`;
+  }
+  const nextButton = (state, label) => errorBox(state) + button('next', '', label, 'btn');
+
+  // ── 시작과 입력 화면 ───────────────────────────────────────────────────
+
+  function viewStart(state) {
+    const resumable = !firstMissing(state);
+    const saved = JSON.stringify(state.draft) !== JSON.stringify(newDraft());
+    return `<p class="step">풍수 집평가</p>
+      ${heading('전통 풍수 규칙으로<br>집의 방위를 살펴봐요')}
+      <p class="sub">현관·안방·부엌의 방위를 계산해요.<br>판정마다 근거가 있어요.<br>${esc(T.SAME_RESULT)}</p>
+      <ol class="flow">
+        <li><b>입력 세 가지</b>현관 방향, 집 안 자리, 태어난 해를 적어요.</li>
+        <li><b>무료 미리보기</b>점수와 판정을 모두 보여드려요.</li>
+        <li><b>전체 리포트</b>근거와 출처, 비보 처방(배치를 바꾸는 방법)을 열어요.</li>
+      </ol>
+      ${button('example', '', '예시 집으로 먼저 보기', 'btn ghost')}
+      <div class="box"><p><b>${esc(T.NOTICE_START)}</b></p>
+        <p>주소와 생일은 받지 않아요.<br>입력한 값과 오늘 잰 횟수는 이 기기에만 저장해요.</p></div>
+      ${check('agree', state.agreed, '위 내용을 확인했고 동의해요. 만 14세 이상이에요.')}
+      <button type="button" class="btn" data-act="go" data-val="heading"${state.agreed ? '' : ' disabled'}>동의하고 시작하기</button>
+      ${resumable ? `<button type="button" class="btn ghost" data-act="go" data-val="preview"${state.agreed ? '' : ' disabled'}>지난 입력으로 결과 보기</button>` : ''}
+      ${saved ? button('clear', '', '저장된 입력 지우기', 'link center') : ''}
+      ${saved && state.paidFor ? '<p class="note center">입력을 지우면 열어 둔 리포트도 함께 지워져요.</p>' : ''}
+      <p class="foot">데모 버전이에요. 실제 결제는 없어요.</p>`;
+  }
+
+  /** 각도를 적는 동안 바로 바뀌는 안내. */
+  function angleNote(state) {
+    const d = state.draft;
+    if (d.headingSource === 'manual' || d.headingUnknown || d.heading === null) return '';
+    const name = (dir) => Calc.DIRS[dir].name + '쪽';
+    if (!Calc.isBoundary(d.heading, toInput(d).errorDeg)) {
+      return `<p class="note">문이 ${name(Math.round(d.heading / 45) % 8)}을 바라봐요.</p>`;
+    }
+    const [a, b] = Calc.boundaryNeighbors(d.heading);
+    return `<div class="box warn"><p><b>방위 경계에 가까운 각도예요.</b></p>
+      <p>${name(a)}과 ${name(b)} 사이라 한쪽으로 정하기 어려워요.<br>
+      자리를 조금 옮겨 두 번까지 다시 재 보세요.<br>그대로 진행하면 길흉만 나오거나 판정 불가가 돼요.</p></div>`;
+  }
+
+  /** 폰 나침반으로 재는 칸. 재는 동안의 숫자와 안내는 boot()가 바로 바꿔 넣는다. */
+  function sensePanel(state) {
+    if (!state.canSense) return '';
+    const d = state.draft;
+    const s = state.sensor;
+    const wrap = (html) => `<div class="sense" id="sense">${html}</div>`;
+    if (s.status === 'asking') {
+      return wrap(`<p>${lines(T.SENSE.asking)}</p>${button('senseStop', '', '그만두기', 'link center')}`);
+    }
+    if (s.status === 'live') {
+      const again = s.misses > 0 && !s.readings.length;
+      return wrap(`<p>${lines(again ? T.SENSE.retry : T.SENSE.how)}</p>
+        <p class="now" id="sense-now">재는 중</p>
+        <p class="note center" id="sense-tip" role="status"></p>
+        <button type="button" class="btn" id="record" data-record>지금 방향 기록하기 (${s.readings.length}/${READINGS})</button>
+        ${button('senseStop', '', '그만두기', 'link center')}`);
+    }
+    const failed = T.SENSE.fail[s.status];
+    const measured = d.headingError !== null;
+    const text = failed || (measured ? [`세 번 잰 평균은 ${d.heading}도예요.`, `오차는 ±${d.headingError}도로 보고 계산해요.`] : T.SENSE.off);
+    const label = failed ? '나침반 다시 켜기' : measured ? '나침반으로 다시 재기' : '폰 나침반으로 재기';
+    return wrap(`<p${failed ? ' role="alert"' : ''}>${lines(text)}</p>${button('sense', '', label, 'btn ghost')}`);
+  }
+
+  function viewHeading(state) {
+    const d = state.draft;
+    const manual = d.headingSource === 'manual';
+    const method = chips('입력 방법', [
+      chip('method', 'manual', '8방위로 고르기', manual),
+      chip('method', 'compass', '나침반 각도', d.headingSource === 'compass'),
+      chip('method', 'map', '지도 각도', d.headingSource === 'map')
+    ]);
+    const value = state.angleText !== null ? state.angleText : d.heading === null ? '' : d.heading;
+    const body = manual
+      ? `<h4>문이 바라보는 방향</h4>${chips('8방위', Calc.DIRS.map((x, i) => chip('dir', i, x.name, !d.headingUnknown && d.heading === i * 45)))}
+         <p class="note">직접 고르면 오차를 확인하지 못해요.<br>결과에 그 사실을 표시해요.</p>`
+      : `<label class="field" for="angle">각도 <span class="opt">북 0, 동 90, 남 180, 서 270</span></label>
+         <input id="angle" type="text" inputmode="decimal" autocomplete="off" maxlength="7" placeholder="예: 352" data-input="angle" value="${esc(value)}">
+         ${d.headingSource === 'map' ? '<p class="note">지도의 북쪽과 나침반의 북쪽은 조금 달라요.<br>아직 이 차이를 보정하지 않아요.</p>' : ''}
+         <div id="live" aria-live="polite">${angleNote(state)}</div>`;
+    return `${stepHead('heading', '현관문은 어느 쪽을<br>바라보나요?')}
+      <p class="sub">현관문 밖에서 문을 등지고 서 주세요.<br>그때 앞에 보이는 방향이에요.</p>
+      ${sensePanel(state)}
+      ${state.canSense ? '<h4>직접 입력하기</h4>' : ''}
+      ${method}${body}
+      ${chips('모름', [chip('headingUnknown', '', '방향을 모르겠어요', d.headingUnknown)])}
+      ${d.headingUnknown ? '<p class="note">방향을 모르면 세 항목 모두 판정할 수 없어요.</p>' : ''}
+      ${nextButton(state, '다음')}`;
+  }
+
+  function viewPlan(state) {
+    const d = state.draft;
+    const place = PLACES.find((p) => p.key === state.placing);
+    const input = toInput(d);
+    // 현관 자리와 방향이 정해지면 칸마다 방위 이름을 보여준다. 경계각이면 확정할 수 없어 비운다.
+    const onEdge = Number.isInteger(d.cellDoor) && d.cellDoor !== Calc.CENTER;
+    const wall = onEdge ? Calc.resolveDoorWall(d.cellDoor, input.doorWall) : null;
+    const sure = input.heading !== null && wall &&
+      (d.headingSource === 'manual' || !Calc.isBoundary(input.heading, input.errorDeg));
+    const cells = T.CELL_NAME.map((name, cell) => {
+      const here = PLACES.filter((p) => d[p.key] === cell);
+      const dir = cell === Calc.CENTER ? '중궁' : sure ? Calc.DIRS[Calc.cellDirection(input.heading, cell, wall)].name : '';
+      const label = [name + ' 칸', dir, ...here.map((p) => p.name)].filter(Boolean).join(', ');
+      return `<button type="button" class="cell${cell === Calc.CENTER ? ' center' : ''}${here.length ? ' mark-' + here[0].mark : ''}" data-act="cell" data-val="${cell}" aria-label="${label}">
+        ${here.map((p) => `<b>${p.name}</b>`).join('')}<span>${dir}</span></button>`;
+    }).join('');
+    const walls = Calc.CORNER_WALLS[d.cellDoor];
+    const centered = PLACES.filter((p) => d[p.key] === Calc.CENTER).map((p) => p.name).join('·');
+    return `${stepHead('plan', '집 안 자리를<br>찍어 주세요')}
+      <p class="sub">평면도를 감싸는 사각형을 9칸으로 나눴어요.<br>보고 있는 평면도와 같은 방향으로 찍어 주세요.</p>
+      ${chips('찍을 곳', PLACES.map((p) => chip('placing', p.key, p.name + (d[p.key] === null ? '' : ' ✓'), p.key === state.placing)))}
+      <p class="note">${place.hint}</p>
+      <div class="grid3">${cells}</div>
+      ${centered ? `<div class="box warn"><p><b>${centered} 자리가 중궁이에요.</b></p><p>중궁에는 방위가 없어서 판정할 수 없어요.<br>가장자리에 걸치면 그쪽 칸을 찍어 주세요.</p></div>` : ''}
+      ${chips('모름', [chip('cell', 'unknown', `${place.name} 위치를 모르겠어요`, d[place.key] === 'unknown')])}
+      ${walls ? `<h4>현관문은 어느 벽에 있나요?</h4>${chips('현관문이 난 벽', walls.map((w) => chip('wall', w, WALL_NAME[w], d.doorWall === w)))}` : ''}
+      <p class="note">확장한 발코니는 넣어 주세요.<br>확장하지 않은 발코니와 실외기실은 빼 주세요.<br>중궁은 집 한가운데 칸이고 방위가 없어요.</p>
+      ${check('irregular', d.irregularShape, 'ㄱ자처럼 직사각형이 아닌 집이에요')}
+      ${nextButton(state, '다음')}`;
+  }
+
+  function viewBirth(state) {
+    const d = state.draft;
+    const value = state.yearText !== null ? state.yearText : d.birthYear === null ? '' : d.birthYear;
+    return `${stepHead('birth', '태어난 해와 성별을<br>알려 주세요')}
+      <p class="sub">본명괘(태어난 해로 정하는 괘)를 계산해요.<br>전통 공식이 남녀를 나누어서 성별도 물어요.</p>
+      <label class="field" for="year">태어난 해 <span class="opt">양력 기준</span></label>
+      <input id="year" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="예: 1990" data-input="year" value="${esc(value)}">
+      <h4>성별</h4>
+      ${chips('성별', [chip('sex', 'male', '남자', d.sex === 'male'), chip('sex', 'female', '여자', d.sex === 'female'), chip('sex', 'both', '둘 다 보기', d.sex === 'both')])}
+      <h4>1월 1일~2월 5일 사이에 태어났나요?</h4>
+      ${chips('1월 1일~2월 5일 출생', [chip('early', 'yes', '예', d.bornEarly === 'yes'), chip('early', 'no', '아니오', d.bornEarly === 'no')])}
+      ${d.bornEarly === 'yes' ? `<h4>그해 입춘보다 먼저 태어났나요?</h4>
+        ${chips('입춘 전후', [chip('ipchun', 'before', '입춘 전', d.ipchun === 'before'), chip('ipchun', 'after', '입춘 후', d.ipchun === 'after'), chip('ipchun', 'unknown', '모름', d.ipchun === 'unknown')])}
+        <p class="note">입춘 전에 태어났으면 전년도로 계산해요.<br>입춘 날짜는 달력에서 확인할 수 있어요.<br>모름을 고르면 두 해를 모두 계산해요.</p>` : ''}
+      ${nextButton(state, '다음')}`;
+  }
+
+  function viewShape(state) {
+    const d = state.draft;
+    const skipped = Calc.SHAPE_IDS.every((id) => d.shape[id] === 'unknown');
+    const questions = Calc.SHAPE_IDS.map((id) => `<div class="q"><p>${esc(T.SHAPE[id].question)}</p>
+      ${chips(T.SHAPE[id].name, ['yes', 'no', 'unknown'].map((a) => chip('shape', `${id}:${a}`, T.ANSWER[a], d.shape[id] === a)))}</div>`).join('');
+    return `${stepHead('shape', '집 주변은<br>어떤가요?')}
+      <p class="sub">형세(집 주변의 땅 모양)를 봐요.<br>${esc(T.SHAPE_MANUAL)}<br>모르면 그대로 두고 넘어가도 돼요.</p>
+      <div class="box"><p>${lines(T.SHAPE_GUIDE)}</p></div>
+      ${questions}
+      ${nextButton(state, skipped ? '건너뛰고 결과 보기' : '결과 미리보기')}`;
+  }
+
+  // ── 결과 화면 ─────────────────────────────────────────────────────────
+
+  function scoreBox(report, title) {
+    const score = report.totalScore;
+    const undecided = report.verdicts.filter((v) => v.status === 'undecided').length;
+    const caption = title ? [T.headline(report)] : score === null ? [] : ['종합 방위 점수'];
+    if (undecided) caption.push(`${undecided}개는 판정 불가예요`);
+    return `<div class="scorebox">${title ? `<p class="who">${esc(title)}</p>` : ''}
+      ${score === null ? '<div class="score none">종합 점수 없음</div>' : `<div class="score">${score}<small>점</small></div>`}
+      ${caption.length ? `<p class="scorecap">${lines(caption)}</p>` : ''}</div>`;
+  }
+
+  /** 점수가 나온 과정. 막대 길이는 비중, 채운 만큼은 점수다. 규칙과 출처는 넣지 않는다. */
+  function sumTable(report, who) {
+    const s = Calc.scoreParts(report.verdicts);
+    const widest = Math.max(...s.parts.map((p) => p.weight));
+    const rows = s.parts.map((p) => {
+      const scored = p.points !== null;
+      const fill = `<i class="${p.luck === '길' ? 'good' : 'bad'}" style="width:${scored ? p.score : 0}%"></i>`;
+      return `<tr><th scope="row">${T.RULE_NAME[p.rule_id]}</th>
+        <td class="gauge" aria-hidden="true"><span style="width:${Math.round(p.weight / widest * 100)}%">${fill}</span></td>
+        <td class="calc">${scored ? `${p.score}점 × ${p.weight}` : '점수 없음'}</td><td class="num">${scored ? p.points : ''}</td></tr>`;
+    }).join('');
+    const total = s.total === null ? ''
+      : `<tfoot><tr><th scope="row">합계</th><td colspan="2" class="calc">${s.sum} ÷ ${s.weights}, 반올림</td><td class="num">${s.total}점</td></tr></tfoot>`;
+    return `<h4>${s.total === null ? '항목별 점수' : '점수는 이렇게 계산했어요'}${who ? ` <span class="opt">${esc(who)}</span>` : ''}</h4>
+      <table class="sum"><tbody>${rows}</tbody>${total}</table>
+      <p class="note">${lines(s.total === null ? T.SUM_NONE : T.SUM_GUIDE)}</p>`;
+  }
+
+  function verdictCard(v, who, open) {
+    const rows = [['입력값', lines(T.inputText(v, who))]];
+    if (v.star) rows.push(['별 이름', lines(T.starLine(v.star))]);
+    if (v.status !== 'decided') {
+      rows.push(['이유', lines(T.reasonText(v.reason))]);
+      rows.push(['해결 방법', lines(T.fixText(v.reason))]);
+    }
+    if (open) {
+      rows.push(['이론 규칙', lines(T.ruleText(v))]);
+      rows.push(['출처', lines(v.source_ids.map(T.sourceLine))]);
+    }
+    if (v.rule_id === 'R3') rows.push(['참고', esc(T.KITCHEN_CAVEAT)]);
+    return card(T.RULE_NAME[v.rule_id] + (who ? ` (${who})` : ''), tag(T.verdictTag(v)), defs(rows));
+  }
+
+  /** 길흉 지도. 색만 보지 않아도 되게 칸마다 길이나 흉을 글자로 적는다. */
+  function luckMap(report, result, draft, who) {
+    const byCell = {};
+    report.luckMap.forEach((m) => { byCell[m.cell] = m; });
+    const cells = T.CELL_NAME.map((name, cell) => {
+      const rooms = PLACES.filter((p) => draft[p.key] === cell).map((p) => `<em>${p.name}</em>`).join('');
+      const mine = rooms ? ' mine' : '';
+      if (cell === Calc.CENTER) return `<div class="cell center${mine}"><span>중궁</span>${rooms}</div>`;
+      const m = byCell[cell];
+      const dir = m.dirs.map((d) => Calc.DIRS[d].name).join('/');
+      const kind = m.luck === '길' ? 'good' : m.luck === '흉' ? 'bad' : 'na';
+      const wall = result.doorWall && draft.cellDoor === cell ? ` wall-${result.doorWall}` : '';
+      return `<div class="cell ${kind}${mine}${wall}"><span>${dir}</span><b>${m.luck || '판정 불가'}</b>${m.star ? `<small>${m.star}</small>` : ''}${rooms}</div>`;
+    }).join('');
+    return `<h4>길흉 지도 <span class="opt">${who ? who + ' ' : '내 '}본명괘로 본 8칸</span></h4>
+      <div class="grid3 map">${cells}</div>
+      <p class="legend"><span><i class="dot good"></i>길, 규칙에 맞는 방위</span><span><i class="dot bad"></i>흉, 어긋나는 방위</span>${result.doorWall ? '<span><i class="dot wall"></i>현관문이 난 벽</span>' : ''}</p>
+      <p class="note">${lines(T.MAP_GUIDE)}</p>`;
+  }
+
+  function shapeCard(shape, open) {
+    const kind = shape.checked ? { text: `${shape.checked}개 중 ${shape.met}개`, kind: 'plain' } : { text: '판정 불가', kind: 'na' };
+    const summary = card('주변 형세', tag(kind), `<p class="lines">${lines(T.shapeSummary(shape))}</p>`);
+    if (!open) return summary;
+    const items = shape.items.map((i) => {
+      const t = T.SHAPE[i.id];
+      return card(t.name, tag(T.SHAPE_STATE[i.state]), defs([
+        ['입력값', `${esc(t.question)}<br>답: ${T.ANSWER[i.answer]}`],
+        ['이론 규칙', lines(t.rule)],
+        ['지금 말로 풀면', lines(t.meaning)],
+        ['출처', lines(i.source_ids.map(T.sourceLine))]
+      ]));
+    }).join('');
+    return `${summary}${items}<p class="note">${lines(T.BAESAN)}<br>${esc(T.sourceLine('S2'))}</p>`;
+  }
+
+  function remedySection(reports, two) {
+    const personal = (r) => r.id === 'B1' || r.id === 'B2';
+    const show = (r, who) => {
+      const t = T.remedyText(r);
+      const rows = t.lines.map(([k, v]) => [k, lines(v)]);
+      rows.push(['출처', lines(t.source_ids.map(T.sourceLine))]);
+      return card(t.title + (who ? ` (${who})` : ''), '', defs(rows));
+    };
+    const list = [];
+    reports.forEach((rep) => rep.remedies.filter(personal).forEach((r) => list.push([r, two ? T.SEX_NAME[rep.sex] : ''])));
+    reports[0].remedies.filter((r) => !personal(r)).forEach((r) => list.push([r, '']));
+    const many = list.filter(([r]) => r.kind === 'action').length > 1;
+    return `<h4>비보 처방 <span class="opt">배치를 바꿔 보완하는 방법</span></h4>
+      ${many ? `<p class="note">${esc(T.FIRST_REMEDY)}</p>` : ''}
+      ${list.map(([r, who]) => show(r, who)).join('') || `<p class="note">${esc(T.NO_REMEDY)}</p>`}`;
+  }
+
+  /** 잠긴 자리. 막대만 그리고 실제 문장은 넣지 않는다. */
+  function lockedBlock(part) {
+    const t = T.LOCK[part];
+    return `<section class="card lock"><h3>${esc(t.title)}<span class="tag na">잠금</span></h3><p>${esc(t.text)}</p>
+      <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></section>`;
+  }
+
+  const details = (title, body) => `<details><summary>${esc(title)}</summary>${body}</details>`;
+
+  function starTable() {
+    const rows = Object.keys(Calc.STARS).map((name) => {
+      const s = Calc.STARS[name];
+      return `<tr><th scope="row">${name}(${T.STAR_INFO[name].hanja})</th><td>${s.luck}</td><td class="num">${s.score}점</td></tr>`;
+    }).join('');
+    return `<table class="sum stars"><tbody>${rows}</tbody></table>`;
+  }
+
+  function limitsList() {
+    const items = T.LIMITS.map((l) => `<li>${lines(l.text)}<small>${l.source_ids.length ? '출처: ' + l.source_ids.map((id) => esc(T.SOURCES[id].name)).join(', ') : '서비스가 정한 방식'}</small></li>`).join('');
+    return `<ul class="limits">${items}<li>${lines(T.LIMITS_FREE)}</li></ul>`;
+  }
+
+  function sourceList(result) {
+    const used = [];
+    const add = (ids) => ids.forEach((id) => { if (!used.includes(id)) used.push(id); });
+    result.reports.forEach((r) => { r.verdicts.forEach((v) => add(v.source_ids)); r.remedies.forEach((x) => add(x.source_ids)); });
+    result.shape.items.forEach((i) => add(i.source_ids));
+    T.LIMITS.forEach((l) => add(l.source_ids));
+    add(['S2']);
+    used.sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+    return `<ul class="limits">${used.map((id) => `<li>${esc(T.SOURCES[id].name)} <span class="tag na">${esc(T.SOURCES[id].level)}</span><small>${esc(T.SOURCES[id].via)}<br>${esc(T.SOURCES[id].check)}</small></li>`).join('')}</ul>`;
+  }
+
+  const flagBox = (result) => T.flags(result).map((f) => `<p class="flag">${esc(f)}</p>`).join('');
+  const exampleBox = (state) => (state.example
+    ? `<div class="box demo"><p><b>${esc(T.EXAMPLE.badge)}</b></p><p>${lines(T.EXAMPLE.text)}</p></div>` : '');
+
+  /** 같은 집을 여러 번 쟀을 때의 안내. 팔 것이 남아 있는 화면에서만 유료 안내를 쉰다고 적는다. (PRD 10.2) */
+  function repeatBox(state) {
+    if (!resting(state)) return '';
+    const text = T.REPEAT.text(countToday(state)).concat(PAYWALL.enabled && !isUnlocked(state) ? T.REPEAT.rest : []);
+    return `<div class="box" id="repeat"><p><b>${esc(T.REPEAT.title)}</b></p><p>${lines(text)}</p></div>`;
+  }
+
+  /** 미리보기와 전체 리포트의 맨 위. */
+  function resultHead(state, result, label) {
+    return `${flagBox(result)}${exampleBox(state)}<p class="step${state.example ? ' gap' : ''}">${label}</p>
+      ${heading(result.reports.length > 1 ? '남자와 여자 기준을<br>나란히 보여드려요' : esc(T.headline(result.reports[0])))}
+      <p class="inputs">${esc(T.inputSummary(toInput(draftOf(state))))}</p>${repeatBox(state)}`;
+  }
+
+  /** 미리보기와 전체 리포트가 함께 쓰는 본문. 잠긴 부분은 넣지 않는다. */
+  function resultBody(state, result) {
+    const evidence = isOpen(state, 'evidence');
+    const remedies = isOpen(state, 'remedies');
+    const two = result.reports.length > 1;
+    const who = (rep) => (two ? T.SEX_NAME[rep.sex] : '');
+    const first = result.reports[0];
+    // 출처가 빈 판정은 화면에 내지 않는다. (PRD 5.13)
+    const sourced = (v) => v.source_ids.length > 0;
+    const shared = first.verdicts.filter((v) => v.rule_id !== 'R1' && sourced(v));
+
+    return `<div class="${two ? 'two' : ''}">${result.reports.map((r) => scoreBox(r, who(r))).join('')}</div>
+      <p class="note center">점수는 서비스가 정한 값이에요.<br>${esc(T.DECIDE)}</p>
+      ${result.reports.map((r) => sumTable(r, who(r))).join('')}
+      <h4>항목별 판정</h4>
+      ${result.reports.map((r) => r.verdicts.filter((v) => v.rule_id === 'R1' && sourced(v)).map((v) => verdictCard(v, who(r), evidence)).join('')).join('')}
+      ${shared.map((v) => verdictCard(v, '', evidence)).join('')}
+      ${result.reports.map((r) => luckMap(r, result, draftOf(state), who(r))).join('')}
+      ${result.reports.map((r) => `<div class="box"><p>${two ? `<b>${who(r)}</b><br>` : ''}${lines(T.groupText(r))}</p></div>`).join('')}
+      <h4>형세 <span class="opt">집 주변의 땅 모양</span></h4>
+      ${shapeCard(result.shape, evidence)}
+      ${remedies ? remedySection(result.reports, two) : ''}
+      <h4>설명</h4>
+      ${details('용어 풀이', `<dl class="lines">${T.TERMS.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`)}
+      ${details('점수는 어떻게 정했나요?', `<p class="lines">${lines(T.SCORE_GUIDE)}</p>${starTable()}`)}`;
+  }
+
+  function viewPreview(state) {
+    const result = Calc.evaluate(toInput(draftOf(state)));
+    const blocks = Calc.purchaseBlocks(result);
+    const rest = resting(state); // 유료 안내를 쉬는 집이면 잠긴 내용, 구매, 결제 이야기를 모두 뺀다
+    const locked = rest ? [] : ['evidence', 'remedies'].filter((p) => !isOpen(state, p));
+    const steps = [];
+    blocks.forEach((b) => T.fixSteps(b.reason).forEach((s) => { if (!steps.includes(s)) steps.push(s); }));
+    const stepName = { heading: '방향 다시 입력하기', plan: '자리 다시 찍기', birth: '입춘 전후 확인하기' };
+    let offer = '';
+    if (blocks.length) {
+      const title = rest ? `<p><b>${esc(T.REPEAT.blockedTitle)}</b></p>` : `<p><b>${esc(T.LOCK.blockedTitle)}</b></p><p>${esc(T.LOCK.blockedText)}</p>`;
+      offer = `<div class="box warn" id="blocked">${title}
+          ${blocks.map((b) => `<p><b>${b.rules.map((r) => T.RULE_NAME[r]).join('·')}</b><br>${lines(T.reasonText(b.reason))}<br>${lines(T.fixText(b.reason))}</p>`).join('')}</div>
+          ${steps.map((s) => button('go', s, stepName[s], 'btn')).join('')}`;
+    } else if (!rest) {
+      offer = `<p class="note center">${esc(T.LOCK.same)}</p>${button('go', 'products', esc(T.LOCK.cta), 'btn')}`;
+    }
+    return `${resultHead(state, result, '무료 미리보기')}
+      ${resultBody(state, result)}
+      ${details('이 결과의 한계', limitsList())}
+      ${locked.length ? `<h4>전체 리포트에서 열리는 내용</h4>${locked.map(lockedBlock).join('')}` : ''}
+      ${offer}
+      ${state.example ? button('leave', '', '우리 집으로 해 보기', 'btn ghost') : button('go', 'heading', '입력 고치기', 'btn ghost')}
+      ${foot()}`;
+  }
+
+  function viewProducts(state) {
+    const plans = PAYWALL.products.map((p) => {
+      const t = T.PRODUCTS[p.id];
+      const on = state.product === p.id;
+      return `<button type="button" class="plan${on ? ' pick' : ''}" aria-pressed="${on}" data-act="product" data-val="${p.id}">
+        <span class="planhead"><b>${esc(t.name)}</b><span class="price">${won(p.price)}</span></span>
+        <span class="opt">${esc(t.scope)}</span>
+        ${t.items.map((i) => `<span class="item">${esc(i.text)}${i.ready ? '' : ' <span class="tag na">준비 중</span>'}</span>`).join('')}
+        ${t.note ? `<span class="opt">${esc(t.note)}</span>` : ''}</button>`;
+    }).join('');
+    return `<div class="top">${button('go', 'preview', '이전', 'link')}<span class="step">상품 고르기</span></div>
+      ${heading('어떤 리포트가<br>필요한가요?')}
+      <p class="sub">점수와 판정은 이미 모두 보여드렸어요.<br>${esc(T.LOCK.same)}</p>
+      ${plans}
+      <div class="box"><p><b>${esc(T.DEMO.badge)}</b></p><p>${lines(T.DEMO.scope)}</p></div>
+      ${errorBox(state)}
+      ${button('toPay', '', '결제 화면 보기', 'btn')}
+      ${foot()}`;
+  }
+
+  function viewPay(state) {
+    const p = PAYWALL.products.find((x) => x.id === state.product);
+    const t = T.PRODUCTS[p.id];
+    return `<div class="top">${button('go', 'products', '이전', 'link')}<span class="step">결제 화면</span></div>
+      <div class="box demo"><p><b>${esc(T.DEMO.badge)}</b></p><p>${lines(T.DEMO.pay)}</p></div>
+      ${heading('내용을 확인해 주세요')}
+      ${card('상품', '', defs([['이름', esc(t.name)], ['범위', esc(t.scope)], ['표시 가격', won(p.price)]]))}
+      ${card('데모에서 열리는 내용', '', `<p class="lines">${lines(T.DEMO.scope)}</p>`)}
+      ${card('환불', '', `<p class="lines">${lines(T.DEMO.refund)}</p>`)}
+      ${card('고지', '', `<p class="lines">${esc(T.NOTICE_RESULT)}<br>효능을 보장하지 않아요.</p>`)}
+      ${button('demoPay', '', '데모 결제하기 (돈이 나가지 않아요)', 'btn')}
+      ${button('go', 'preview', '미리보기로 돌아가기', 'btn ghost')}`;
+  }
+
+  function viewReport(state) {
+    const result = Calc.evaluate(toInput(draftOf(state)));
+    const actions = state.example
+      ? button('leave', '', '우리 집으로 해 보기', 'btn ghost')
+      : `${button('go', 'heading', '입력 고치기', 'btn ghost')}
+        ${button('clear', '', '입력을 지우고 처음으로', 'link center')}
+        <p class="note center">입력을 바꾸면 다른 집으로 보고 다시 잠가요.<br>결제한 입력으로 되돌리면 다시 열려요.<br>입력을 지우면 이 리포트도 함께 지워져요.</p>`;
+    return `${resultHead(state, result, '전체 리포트')}
+      ${resultBody(state, result)}
+      <h4>이론의 한계</h4>${limitsList()}
+      <h4>출처와 확인 상태</h4>${sourceList(result)}
+      <div class="no-print">
+        <button type="button" class="btn" data-print>인쇄하거나 PDF로 저장하기</button>
+        ${actions}
+      </div>
+      ${foot()}`;
+  }
+
+  const VIEWS = {
+    start: viewStart, heading: viewHeading, plan: viewPlan, birth: viewBirth, shape: viewShape,
+    preview: viewPreview, products: viewProducts, pay: viewPay, report: viewReport
+  };
+  const view = (state) => VIEWS[state.screen](state);
+
+  // ── 브라우저 연결 ──────────────────────────────────────────────────────
+
+  const KEY_INPUT = 'fengshui.input';
+  const KEY_UNLOCKED = 'fengshui.unlocked';
+  const KEY_AGREED = 'fengshui.agreed';
+  const KEY_TRIES = 'fengshui.tries';
+
+  /**
+   * localStorage에는 입력값, 잠금을 푼 집의 표시, 오늘 집마다 잰 횟수만 둔다.
+   * 동의 여부는 sessionStorage에 둔다. 새로고침해도 이어지고, 탭을 닫으면 다시 묻는다.
+   * 저장이 막힌 브라우저에서는 저장 없이 동작한다.
+   */
+  function createStore(win) {
+    const read = (area, key) => { try { return win[area].getItem(key); } catch (err) { return null; } };
+    const parse = (text) => { try { return JSON.parse(text); } catch (err) { return null; } }; // 깨진 값은 버린다
+    return {
+      load() {
+        return {
+          input: parse(read('localStorage', KEY_INPUT)),
+          unlocked: read('localStorage', KEY_UNLOCKED),
+          tries: parse(read('localStorage', KEY_TRIES)),
+          agreed: read('sessionStorage', KEY_AGREED) === 'true'
+        };
+      },
+      /** 잠금과 횟수는 적을 것이 있을 때만 쓴다. 먼저 열어 둔 다른 탭이 결제한 표시를 지우지 않게 한다. */
+      save(state) {
+        try {
+          win.localStorage.setItem(KEY_INPUT, JSON.stringify(draftToSave(state)));
+          if (state.paidFor) win.localStorage.setItem(KEY_UNLOCKED, state.paidFor);
+          if (Object.keys(state.tries.counts).length) win.localStorage.setItem(KEY_TRIES, JSON.stringify(state.tries));
+          win.sessionStorage.setItem(KEY_AGREED, String(state.agreed));
+        } catch (err) { /* 저장이 막힌 브라우저 */ }
+      },
+      clear() {
+        try {
+          win.localStorage.removeItem(KEY_INPUT);
+          win.localStorage.removeItem(KEY_UNLOCKED);
+        } catch (err) { /* 위와 같음 */ }
+      }
+    };
+  }
+
+  const dayText = (date) => [date.getFullYear(), date.getMonth() + 1, date.getDate()].join('-');
+
+  function boot() {
+    const root = document.getElementById('app');
+    const store = createStore(window);
+    const state = createState(store.load(), new Date().getFullYear(), dayText(new Date()));
+    state.canSense = Compass.supported(window);
+    const hashPath = () => location.hash.replace(/^#\/?/, '') || 'start';
+    const setText = (id, text) => { const el = document.getElementById(id); if (el && el.textContent !== text) el.textContent = text; };
+
+    const sensor = Compass.create(window, {
+      onLive() { dispatch('senseLive', ''); },
+      onReading(r) {
+        const deg = Math.round(r.heading) % 360;
+        setText('sense-now', `${deg}도 ${Calc.DIRS[Math.round(r.heading / 45) % 8].name}쪽`);
+        setText('sense-tip', !r.flat ? T.SENSE.tilted
+          : r.accuracy !== null && r.accuracy > Calc.MAX_ERROR_DEG ? `기기가 알려 준 오차는 ±${Math.round(r.accuracy)}도예요.` : '');
+      },
+      onFail(why) { dispatch('senseFail', why); }
+    });
+
+    function paint(moved) {
+      const active = document.activeElement;
+      const focusKey = active && active.dataset && active.dataset.act
+        ? `[data-act="${active.dataset.act}"][data-val="${active.dataset.val}"]` : active && active.id ? '#' + active.id : null;
+      const focusCheck = active && active.dataset && active.dataset.check ? `[data-check="${active.dataset.check}"]` : null;
+      root.innerHTML = view(state);
+      if (moved) {
+        window.scrollTo(0, 0);
+        const title = document.getElementById('title');
+        if (title) title.focus({ preventScroll: true });
+      } else {
+        const target = root.querySelector(focusCheck || focusKey || '#none');
+        if (target) target.focus({ preventScroll: true });
+      }
+    }
+
+    /** 주소의 화면 이름을 따라간다. 갈 수 없는 화면이면 주소도 고친다. */
+    function route() {
+      state.today = dayText(new Date()); // 켜 둔 채 자정을 넘기면 횟수를 새로 센다
+      const path = visit(state, hashPath());
+      sensor.stop();
+      if (path !== hashPath()) history.replaceState(null, '', '#/' + path);
+      paint(true);
+    }
+
+    function dispatch(name, val) {
+      state.today = dayText(new Date());
+      const target = act(state, name, val);
+      if (name === 'clear') store.clear();
+      else store.save(state);
+      if (name === 'sense') sensor.start(); // 클릭 처리 안에서 바로 불러야 iOS가 권한을 묻는다
+      else if (!sensing(state)) sensor.stop();
+      if (!target) { paint(false); return; }
+      const path = pathOf(state, target);
+      if (hashPath() === path) route();
+      else if (name === 'demoPay') location.replace('#/' + path); // 뒤로 가기에 결제 화면을 남기지 않는다
+      else location.hash = '#/' + path; // hashchange가 route()를 부른다
+    }
+
+    root.addEventListener('click', (e) => {
+      if (e.target.closest('[data-print]')) { window.print(); return; }
+      if (e.target.closest('[data-record]')) {
+        const r = sensor.current();
+        if (r && r.flat) dispatch('senseRecord', String(r.heading));
+        else setText('sense-tip', r ? T.SENSE.tilted : T.SENSE.stale);
+        return;
+      }
+      const el = e.target.closest('button[data-act]');
+      if (el && !el.disabled) dispatch(el.dataset.act, el.dataset.val);
+    });
+    root.addEventListener('change', (e) => {
+      if (e.target.dataset.check) dispatch(e.target.dataset.check, '');
+    });
+    // 글자를 적는 동안에는 화면을 다시 그리지 않는다. 안내 문구와 측정 칸만 바꾼다.
+    root.addEventListener('input', (e) => {
+      const name = e.target.dataset.input;
+      if (!name) return;
+      act(state, name, e.target.value);
+      store.save(state);
+      const live = document.getElementById('live');
+      if (live) live.innerHTML = angleNote(state);
+      const panel = document.getElementById('sense');
+      if (panel && name === 'angle') { sensor.stop(); panel.outerHTML = sensePanel(state); }
+      setText('error', '');
+    });
+    root.addEventListener('keydown', (e) => {
+      // 한글을 조합하는 중의 엔터는 글자를 끝맺는 것이라 넘어가지 않는다
+      if (e.key === 'Enter' && !e.isComposing && e.target.dataset.input) { e.preventDefault(); dispatch('next', ''); }
+    });
+    window.addEventListener('hashchange', route);
+    route();
+  }
+
+  return {
+    PAYWALL, STEPS, SCREENS, EXAMPLE, READINGS, REPEAT_LIMIT,
+    createState, createStore, toInput, fingerprint, isUnlocked, countToday, resting, missing, guard, visit, pathOf, act, view, boot
+  };
+});
+</script>
+<script>FengshuiApp.boot();</script>
+</body>
+</html>

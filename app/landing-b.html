@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="흉이라고만 말하지 않아요. 왜 흉인지, 어느 자료에서 왔는지 함께 적는 풍수 집평가예요.">
+<title>풍수 집평가 · 시안 B 타이포형</title>
+<link rel="icon" href="data:,">
+<style>
+  /* 굵기는 200, 400, 600만 쓴다. 강조색은 파랑 하나이고 버튼에만 쓴다. 상자, 카드, 그림이 없다. */
+  :root { --ink: #101a30; --muted: #5b6b85; --accent: #1d6fe0; --side: clamp(24px, 5vw, 80px); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 17px; font-weight: 400; line-height: 1.7; color: var(--ink); background: #fff;
+    word-break: keep-all; overflow-wrap: break-word; -webkit-text-size-adjust: 100%;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  h1, h2 { font-weight: 200; letter-spacing: -0.055em; line-height: 1.1; }
+  h1 { font-size: clamp(60px, 13.2vw, 208px); margin-left: -0.05em; }
+  h1 span { display: block; }
+  h2 { font-size: clamp(42px, 8.4vw, 128px); }
+  .small { font-size: 15px; line-height: 1.7; color: var(--muted); }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 34px; flex: none;
+    background: var(--accent); color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; border-radius: 999px;
+  }
+  .cta:hover { background: #1559b8; }
+
+  /* 첫 화면: 말 한마디와 버튼 하나 */
+  .open { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: 0 var(--side) clamp(28px, 5vh, 56px); }
+  .name { min-height: 68px; display: flex; align-items: center; font-weight: 600; font-size: 16px; }
+  .open h1 { margin-top: auto; padding-top: 24px; }
+  .open .under { display: grid; gap: 28px; margin-top: clamp(28px, 6vh, 64px); }
+
+  section.say { padding: clamp(120px, 26vh, 280px) var(--side) 0; }
+  .say p { max-width: 24em; margin-top: 32px; }
+
+  /* 오른쪽 끝에 붙는 장 */
+  .right { display: grid; justify-items: end; }
+  .right h2 { text-align: right; }
+  .proof { width: min(100%, 25em); margin-top: 48px; }
+  .proof p { margin-top: 0; }
+  .proof .head { font-weight: 600; }
+  .proof .small { margin-top: 10px; }
+
+  /* 한가운데 장은 여기 하나뿐이다 */
+  .mid { text-align: center; }
+  .mid p { margin-left: auto; margin-right: auto; }
+
+  /* 안쪽으로 들여 쓴 장 */
+  .inset p { margin-left: 0; }
+
+  /* 가격: 숫자가 제목이다 */
+  .won { list-style: none; display: grid; gap: clamp(44px, 9vh, 96px); }
+  .won li { display: grid; gap: 10px; }
+  .won .n { font-size: clamp(54px, 11vw, 168px); font-weight: 200; line-height: 1.05; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+  .won .n small { font-size: 0.34em; letter-spacing: -0.02em; margin-left: 0.08em; }
+  .won b { font-weight: 600; }
+  .won p { margin-top: 0; }
+
+  .close { padding: clamp(140px, 30vh, 320px) var(--side) 40px; }
+  .close .under { display: grid; gap: 28px; margin-top: 44px; }
+  .label { font-size: 12.5px; line-height: 1.6; color: var(--muted); padding: 40px var(--side) 28px; }
+
+  @media (min-width: 760px) {
+    .narrow { display: none; }
+    .open .under { grid-template-columns: 1fr auto; align-items: end; }
+    .inset { padding-left: 25vw; }
+    .won li { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 40px; }
+    .won p { padding-bottom: 1.1vw; }
+    .close .under { grid-template-columns: auto 1fr; align-items: center; gap: 40px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="open">
+    <p class="name">풍수 집평가</p>
+    <h1><span>흉이라고만 </span><span>말하지<br class="narrow"> 않아요</span></h1>
+    <div class="under">
+      <p>왜 흉인지, 어느 자료에서 왔는지 함께 적어요.<br>이사와 계약 전에 보는 풍수 집평가예요.</p>
+      <a class="cta" href="index.html">우리 집 보기</a>
+    </div>
+  </section>
+
+  <section class="say right">
+    <h2>판정마다<br>이유를<br>붙여요</h2>
+    <div class="proof">
+      <p class="head">예시 집의 안방, <span data-calc="R2.tag">흉 · 절명 0점</span></p>
+      <p><span data-calc="R2.rule.1">감은 동 무리예요.</span> <span data-calc="R2.rule.2">곤은 서 무리예요.</span> <span data-calc="R2.rule.3">두 무리가 서로 달라요.</span></p>
+      <p class="small" data-calc="R2.source.0">양택삼요의 문·주·조 배합: 한국민족문화대백과사전 「양택」 (2차 자료)</p>
+      <p class="small">1990년 7월생 남자, 북쪽 현관(감), 서남쪽 안방(곤)으로 실제 계산했어요. 이 문장은 전체 리포트에서 열려요.</p>
+    </div>
+  </section>
+
+  <section class="say">
+    <h2>모르면<br>모른다고 해요</h2>
+    <p>현관 각도가 두 방위의 경계에 걸리면 종합 점수를 내지 않아요. 그때는 리포트도 팔지 않아요.</p>
+  </section>
+
+  <section class="say mid">
+    <h2>부적도 소품도<br>팔지 않아요</h2>
+    <p>비보 처방은 돈이 들지 않는 것만 적어요. 근거가 없으면 처방 없음이라고 적어요.</p>
+  </section>
+
+  <section class="say inset">
+    <h2>같은 집이면<br>같은 답이<br>나와요</h2>
+    <p>정해진 표와 식으로만 계산해요. 팔택법과 양택삼요, 두 가지 전통 규칙을 써요. AI가 문장을 지어내지 않아요.</p>
+  </section>
+
+  <section class="say" aria-label="가격">
+    <ul class="won">
+      <li><span class="n">0<small>원</small></span><p><b>미리보기</b><br>점수와 길흉 판정, 길흉 지도까지 모두 보여드려요.</p></li>
+      <li><span class="n"><span data-calc="price.layout.n">9,900</span><small>원</small></span><p><b>방별 배치안, 집 1곳</b><br>판정 근거와 출처, 비보 처방을 열어요.<br><span class="small">나머지 방의 배치안은 준비 중이에요.</span></p></li>
+      <li><span class="n"><span data-calc="price.compare.n">19,900</span><small>원</small></span><p><b>후보 집 3곳 비교와 택일</b><br>판정 근거와 출처, 비보 처방을 열어요.<br><span class="small">비교표와 이사 날짜 후보는 준비 중이에요.</span></p></li>
+    </ul>
+  </section>
+
+  <section class="close">
+    <h2>결정은<br>직접 해 주세요</h2>
+    <div class="under">
+      <a class="cta" href="index.html">우리 집 보기</a>
+      <p class="small">전통 이론 기반 참고 자료입니다. 계약과 이사의 최종 판단은 본인에게 있습니다.<br>지금은 데모라 실제 결제가 없어요.</p>
+    </div>
+  </section>
+</main>
+
+<footer><p class="label">시안 B · 타이포형. 한 화면에 말 한마디만 두고, 상자와 그림 없이 글자 크기와 여백으로 이 서비스의 태도를 보여줘요.</p></footer>
+</body>
+</html>

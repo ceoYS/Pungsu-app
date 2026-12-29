@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="{{robots}}">
+<meta name="description" content="이사나 계약 전에 전통 풍수 규칙으로 집의 방위를 계산하고, 판정마다 근거를 보여드려요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="{{origin}}/landing.html">
+<meta property="og:title" content="이 집은 42점. 왜 42점인지 보여드려요">
+<meta property="og:description" content="현관·안방·부엌의 방위를 전통 풍수 규칙으로 계산해요. 점수와 길흉 판정은 무료예요.">
+<meta name="twitter:card" content="summary">
+<title>풍수 집평가 · 판정마다 근거를 보여드려요</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+  /*
+   * 랜딩 최종본. 첫 화면은 시안 A의 결과지, 그 아래는 시안 C의 과정이다.
+   * 강조색은 파랑 하나다. 굵기는 400과 600만 쓴다.
+   * 글꼴은 css/fonts.css의 Pretendard 웹폰트다. 못 받으면 기기의 가는 한글 글꼴을 제목에 쓴다. (app.css와 같은 방식)
+   * .in에는 좌우 여백만 적는다. 위아래 여백은 섹션마다 따로 정해서 서로 덮어쓰지 않는다.
+   */
+  @font-face {
+    font-family: "Title KR"; font-weight: 400;
+    src: local("Pretendard Light"), local("Pretendard-Light"),
+      local("AppleSDGothicNeo-Light"),
+      local("Noto Sans KR Light"), local("NotoSansKR-Light"), local("Noto Sans CJK KR Light"), local("NotoSansCJKkr-Light"),
+      local("Malgun Gothic Semilight"), local("MalgunGothic-Semilight");
+  }
+  :root {
+    --font: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+    --title: "Pretendard Title", "Title KR", var(--font);
+    --ink: #14213d; --text: #33415c; --muted: #5b6b85; --line: #cfd8e6;
+    --accent: #1d6fe0; --accent-ink: #1559b8; --tint: #eaf2fe; --rail: 44px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font); font-size: 16px; font-weight: 400; line-height: 1.7; color: var(--text); background: #fff;
+    word-break: keep-all; overflow-wrap: break-word; -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ol, ul { list-style: none; }
+  .in { max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
+  h1, h2, h3 { font-family: var(--title); font-weight: 400; color: var(--ink); letter-spacing: -0.035em; }
+  h1 { font-size: clamp(36px, 4.7vw, 66px); line-height: 1.14; }
+  h2 { font-size: clamp(29px, 3.4vw, 46px); line-height: 1.18; }
+  h3 { font-size: clamp(25px, 2.7vw, 36px); line-height: 1.2; }
+  b, strong, th { font-weight: 600; color: var(--ink); }
+  .num { font-variant-numeric: tabular-nums; }
+  .fine { font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px;
+    background: var(--accent); color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; border-radius: 6px;
+  }
+  .cta:hover { background: var(--accent-ink); }
+
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+
+  /* 첫 화면: 왼쪽은 말, 오른쪽은 실제 결과지 */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 12px; padding-bottom: 88px; }
+  .hero .lead { max-width: 25em; margin-top: 18px; }
+  .hero .cta { margin-top: 24px; }
+  .hero .free { margin-top: 12px; }
+  .sheet { border-top: 2px solid var(--ink); color: var(--ink); min-width: 0; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 14px 0 18px; }
+  .stamp { display: inline-block; border: 1px solid var(--ink); font-size: 12.5px; line-height: 1; padding: 5px 7px; margin-bottom: 8px; }
+  .who { font-size: 14px; line-height: 1.6; color: var(--text); }
+  .score { flex: none; font-family: var(--title); font-size: clamp(68px, 8vw, 112px); line-height: 0.9; letter-spacing: -0.05em; }
+  .score small { font-size: 0.26em; letter-spacing: 0; margin-left: 4px; }
+  .map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .cell { background: #fff; min-height: 92px; padding: 9px 10px; font-size: 13px; line-height: 1.4; color: var(--muted); position: relative; }
+  .cell i { font-style: normal; display: block; }
+  .cell .luck { font-size: 21px; line-height: 1.3; color: var(--ink); }
+  .cell.good { background: var(--tint); }
+  .cell.good .luck { font-weight: 600; color: var(--accent-ink); }
+  .cell .room { position: absolute; right: 0; top: 0; background: var(--ink); color: #fff; font-size: 12px; line-height: 1; padding: 5px 7px; }
+  .sum { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; margin-top: 14px; }
+  .sum th, .sum td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .sum .r { text-align: right; }
+  .sum tr:last-child > * { border-bottom: 0; color: var(--ink); }
+
+  /* 과정의 전체 길. 다섯 자리를 한 줄로 먼저 보여준다 */
+  .way { border-top: 1px solid var(--line); padding-top: 72px; }
+  .way-top { display: grid; gap: 16px; }
+  .path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 44px; margin-bottom: 72px; }
+  .path li { border-top: 1px solid var(--ink); padding: 14px 6px 0 0; position: relative; font-size: 13px; line-height: 1.45; color: var(--ink); }
+  .path li::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 1px solid var(--ink); }
+  .path span { display: block; color: var(--muted); }
+  .path .open { color: var(--accent-ink); }
+  .path .open::before { background: var(--accent); border-color: var(--accent); }
+  .path .paid { border-top-style: dashed; }
+
+  /* 세로 과정. 왼쪽 줄 하나가 무료와 유료를 가르는 선까지 이어진다 */
+  .step { position: relative; padding-left: var(--rail); padding-bottom: 72px; }
+  .step::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: -6px; border-left: 1px solid var(--ink); }
+  .step::after { content: attr(data-n); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #fff; border: 1px solid var(--ink); color: var(--ink); font-size: 14px; line-height: 25px; text-align: center; }
+  .step .how { margin-top: 12px; max-width: 25em; }
+  .shot { margin-top: 28px; min-width: 0; }
+  .shot .fine { margin-top: 14px; max-width: 26em; }
+  .step.extra { padding-bottom: 64px; }
+  .step.extra::after { content: ""; left: 9px; top: 8px; width: 9px; height: 9px; }
+
+  /* 1. 방위 원. 굵은 테두리는 경계에서 양쪽 5도까지다 */
+  .dial { display: block; width: 100%; max-width: 300px; height: auto; }
+  .dial .ring { fill: none; stroke: var(--line); }
+  .dial .cut { stroke: var(--line); }
+  .dial .here { fill: var(--tint); }
+  .dial .edge { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 17.45 61.09; stroke-dashoffset: -30.54; }
+  .dial .needle { stroke: var(--accent); stroke-width: 3; }
+  .dial text { font-size: 14px; fill: var(--muted); text-anchor: middle; }
+  .dial .on { font-weight: 600; fill: var(--accent-ink); }
+
+  /* 2. 평면도 */
+  .plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 360px; border: 1px solid var(--ink); }
+  .plan span { display: block; aspect-ratio: 1.2; padding: 10px; font-size: 13px; line-height: 1.4; color: var(--muted); border: 0 solid var(--line); border-width: 0 1px 1px 0; }
+  .plan span:nth-child(3n) { border-right: 0; }
+  .plan span:nth-child(n+7) { border-bottom: 0; }
+  .plan .door { box-shadow: inset 0 5px 0 var(--ink); }
+  .plan b { font-size: 16px; }
+
+  /* 3. 태어난 해 */
+  .born { max-width: 360px; font-family: var(--title); font-size: 56px; line-height: 1.1; letter-spacing: -0.04em; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  .born small { font-family: var(--font); font-size: 17px; letter-spacing: 0; }
+
+  /* 4. 무료 결과 */
+  .step.result { padding-bottom: 56px; }
+  .step.result::before { bottom: 0; }
+  .headline { font-family: var(--title); font-size: clamp(32px, 5.6vw, 76px); line-height: 1.16; letter-spacing: -0.045em; color: var(--ink); margin-top: 28px; }
+
+  .border { display: flex; justify-content: space-between; gap: 16px; border-top: 3px solid var(--accent); padding-top: 12px; margin-bottom: 64px; color: var(--accent-ink); font-weight: 600; }
+
+  /* 5. 근거 세 줄을 옆으로 펼친다 */
+  .step.full { padding-bottom: 88px; }
+  .step.full::before { border-left-style: dashed; bottom: 88px; }
+  .verdict { font-size: 17px; color: var(--ink); margin-top: 36px; }
+  .chain { display: grid; margin-top: 12px; }
+  .chain li { border-top: 1px solid var(--ink); padding: 14px 0 28px; color: var(--ink); }
+  .chain strong { display: block; font-size: 14px; margin-bottom: 8px; color: var(--accent-ink); }
+  .remedy { max-width: 34em; color: var(--ink); }
+  .more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; color: var(--ink); text-underline-offset: 4px; }
+
+  /* 판정 불가: 빈 점수를 그대로 둔다 */
+  .stop { display: grid; gap: 32px; padding-bottom: 104px; }
+  .stop .why { margin-top: 18px; max-width: 26em; }
+  .case { border: 1px dashed #8f9db4; padding: 32px 24px; color: var(--ink); }
+  .case .none { font-family: var(--title); font-size: 30px; line-height: 1.2; letter-spacing: -0.03em; color: var(--muted); margin-bottom: 16px; }
+
+  /* 가격 */
+  .price { padding-bottom: 96px; }
+  .price dl { margin-top: 36px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .row { display: grid; gap: 6px 32px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .row dt { font-family: var(--title); font-size: 32px; line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); }
+  .row b { display: block; font-size: 17px; }
+  .soon { color: var(--muted); }
+  .soon em { font-style: normal; font-size: 12.5px; line-height: 1; border: 1px dashed #8f9db4; padding: 3px 6px; margin-right: 6px; white-space: nowrap; }
+
+  /* 하지 않는 것: 상자 없이 문장으로만 */
+  .never { font-family: var(--title); font-size: clamp(21px, 2.3vw, 30px); line-height: 1.6; letter-spacing: -0.025em; color: var(--ink); padding-bottom: 104px; }
+
+  .end { display: grid; gap: 28px; justify-items: start; border-top: 2px solid var(--ink); padding-top: 56px; padding-bottom: 72px; }
+  footer { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: 36px; }
+
+  @media (min-width: 900px) {
+    :root { --rail: 96px; }
+    .in { padding-left: 40px; padding-right: 40px; }
+    .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 5vw, 72px); padding-top: 48px; padding-bottom: 128px; }
+    .hero .say { padding-top: 26px; }
+    .cell { min-height: 104px; }
+    .way { padding-top: 104px; }
+    .way-top { grid-template-columns: 7fr 5fr; align-items: end; gap: 32px; }
+    .path { margin-top: 64px; margin-bottom: 112px; }
+    .path li { font-size: 15px; }
+    .step { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 56px; padding-bottom: 120px; }
+    .shot { margin-top: 0; }
+    .step.extra, .step.result, .step.full { display: block; }
+    .step.extra { padding-bottom: 104px; }
+    .step.result { padding-bottom: 88px; }
+    .border { margin-bottom: 96px; }
+    .step.full { padding-bottom: 136px; }
+    .step.full::before { bottom: 136px; }
+    .full-top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 56px; align-items: end; }
+    .chain { grid-template-columns: 3fr 4fr 4fr; column-gap: 32px; }
+    .stop { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 64px; align-items: center; padding-bottom: 144px; }
+    .case { order: -1; padding: 64px 40px; }
+    .price { padding-bottom: 128px; }
+    .row { grid-template-columns: 4fr 8fr; align-items: baseline; padding: 28px 0; }
+    .row dt { font-size: 42px; }
+    .never { padding-left: calc(33.333% + 21px); padding-bottom: 144px; } /* 가격 설명과 같은 세로선에 맞춘다 */
+    .end { grid-template-columns: 7fr 5fr; align-items: end; padding-top: 72px; padding-bottom: 96px; }
+    .end .cta { justify-self: end; }
+  }
+  /* 지도와 계산표는 칸 글자가 겹치지 않을 만큼 넓을 때만 나란히 놓는다 */
+  @media (min-width: 1120px) {
+    .sheet-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+    .sum { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="in bar"><b>풍수 집평가</b><span class="fine">{{mode}}</span></header>
+
+<main>
+  <section class="hero in">
+    <div class="say">
+      <h1>이 집은 42점.<br>왜 42점인지<br>보여드려요</h1>
+      <p class="lead">현관·안방·부엌의 방위를 전통 풍수 규칙으로 계산해요. 점수 옆에 계산식을 그대로 적어요.</p>
+      <a class="cta" href="index.html">우리 집 계산해 보기</a>
+      <p class="fine free">점수와 길흉 판정은 모두 무료예요.</p>
+    </div>
+
+    <figure class="sheet" aria-label="예시 집의 실제 계산 결과">
+      <div class="sheet-head">
+        <figcaption>
+          <span class="stamp">예시</span>
+          <p class="who">1990년 7월생 남자<br>현관 방향 352도(북쪽)</p>
+        </figcaption>
+        <p class="score num"><span data-calc="total">42</span><small>점</small></p>
+      </div>
+      <div class="sheet-body">
+        <div class="map" role="img" aria-label="길흉 지도. 북쪽 현관은 길, 서남쪽 안방은 흉, 동북쪽 부엌은 흉">
+          <div class="cell"><i data-calc="cell0.dir">서북</i><i class="luck" data-calc="cell0.luck">흉</i><i data-calc="cell0.star">육살</i></div>
+          <div class="cell good"><i data-calc="cell1.dir">북</i><i class="luck" data-calc="cell1.luck">길</i><i data-calc="cell1.star">복위</i><i class="room">현관</i></div>
+          <div class="cell"><i data-calc="cell2.dir">동북</i><i class="luck" data-calc="cell2.luck">흉</i><i data-calc="cell2.star">오귀</i><i class="room">부엌</i></div>
+          <div class="cell"><i data-calc="cell3.dir">서</i><i class="luck" data-calc="cell3.luck">흉</i><i data-calc="cell3.star">화해</i></div>
+          <div class="cell"><i>중궁</i></div>
+          <div class="cell good"><i data-calc="cell5.dir">동</i><i class="luck" data-calc="cell5.luck">길</i><i data-calc="cell5.star">천의</i></div>
+          <div class="cell"><i data-calc="cell6.dir">서남</i><i class="luck" data-calc="cell6.luck">흉</i><i data-calc="cell6.star">절명</i><i class="room">안방</i></div>
+          <div class="cell good"><i data-calc="cell7.dir">남</i><i class="luck" data-calc="cell7.luck">길</i><i data-calc="cell7.star">연년</i></div>
+          <div class="cell good"><i data-calc="cell8.dir">동남</i><i class="luck" data-calc="cell8.luck">길</i><i data-calc="cell8.star">생기</i></div>
+        </div>
+        <div>
+          <table class="sum num">
+            <tbody>
+              <tr><th scope="row">현관</th><td data-calc="R1.tag">길 · 복위 80점</td><td class="r">× 3</td><td class="r" data-calc="R1.points">240</td></tr>
+              <tr><th scope="row">안방</th><td data-calc="R2.tag">흉 · 절명 0점</td><td class="r">× 2</td><td class="r" data-calc="R2.points">0</td></tr>
+              <tr><th scope="row">부엌</th><td data-calc="R3.tag">흉 · 오귀 10점</td><td class="r">× 1</td><td class="r" data-calc="R3.points">10</td></tr>
+              <tr><th scope="row">합계</th><td colspan="2" class="r" data-calc="sum">250 ÷ 6</td><td class="r"><b><span data-calc="total">42</span>점</b></td></tr>
+            </tbody>
+          </table>
+          <p class="fine">점수 숫자와 비중은 서비스가 정한 값이에요. 원전에는 길흉과 순서만 있어요.</p>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="way in">
+    <div class="way-top">
+      <h2>세 가지만 적으면<br>이 결과가 나와요</h2>
+      <p>예시 집에 넣은 값을 순서대로 보여드려요. 우리 집도 똑같이 적으면 돼요.</p>
+    </div>
+    <ol class="path" aria-label="전체 과정">
+      <li><span>1</span>현관 방향</li>
+      <li><span>2</span>집 안 자리</li>
+      <li><span>3</span>태어난 해</li>
+      <li class="open"><span>무료</span>미리보기</li>
+      <li class="paid"><span>유료</span>전체 리포트</li>
+    </ol>
+
+    <ol class="steps">
+      <li class="step" data-n="1">
+        <div>
+          <h3>현관문이<br>바라보는 방향</h3>
+          <p class="how">문을 등지고 섰을 때 앞에 보이는 방향이에요. 폰 나침반으로 재거나, 각도를 적거나, 여덟 방위에서 골라요.</p>
+        </div>
+        <div class="shot">
+          <svg class="dial" viewBox="0 0 280 256" role="img" aria-label="여덟 방위로 나눈 원. 예시 집의 352도는 북쪽 칸에 들어 있어요">
+            <path class="here" d="M140 146 L101.73 53.61 A100 100 0 0 1 178.27 53.61 Z"/>
+            <circle class="ring" cx="140" cy="146" r="100"/>
+            <path class="cut" d="M178.27 53.61 L101.73 238.39 M232.39 107.73 L47.61 184.27 M232.39 184.27 L47.61 107.73 M178.27 238.39 L101.73 53.61"/>
+            <circle class="edge" cx="140" cy="146" r="100"/>
+            <path class="needle" d="M127.75 58.86 L124.41 35.09"/>
+            <text class="on" x="123" y="25">352도</text>
+            <text class="on" x="140" y="82">북</text><text x="191" y="100">동북</text><text x="212" y="151">동</text><text x="191" y="202">동남</text>
+            <text x="140" y="223">남</text><text x="89" y="202">서남</text><text x="68" y="151">서</text><text x="89" y="100">서북</text>
+          </svg>
+          <p class="fine">굵은 테두리는 두 방위의 경계예요. 여기에 걸리면 다시 재라고 알려드려요.</p>
+        </div>
+      </li>
+
+      <li class="step" data-n="2">
+        <div>
+          <h3>평면도에서<br>세 자리 찍기</h3>
+          <p class="how">집을 아홉 칸으로 나누고 현관, 안방, 부엌이 있는 칸을 눌러요. 도면을 올리거나 사진을 찍지 않아도 돼요.</p>
+        </div>
+        <div class="shot">
+          <div class="plan" role="img" aria-label="예시 집의 자리. 현관은 위 가운데, 부엌은 오른쪽 위, 안방은 왼쪽 아래">
+            <span></span><span class="door"><b>현관</b></span><span><b>부엌</b></span>
+            <span></span><span>중궁</span><span></span>
+            <span><b>안방</b></span><span></span><span></span>
+          </div>
+          <p class="fine">굵은 선은 현관문이 난 벽이에요. 중궁은 집 한가운데 칸이에요.</p>
+        </div>
+      </li>
+
+      <li class="step" data-n="3">
+        <div>
+          <h3>태어난 해와<br>성별</h3>
+          <p class="how">전통 공식은 이 두 가지로 사람마다 맞는 방위를 정해요. 주소는 받지 않아요. 생일은 1월 1일~2월 5일에 태어난 분만 묻고 저장하지 않아요. 생년과 성별은 이 기기에만 저장해요. 주문할 때는 본명괘와 집 정보를 서버로 보내요.</p>
+        </div>
+        <div class="shot num">
+          <p class="born">1990<small>남자</small></p>
+          <p class="fine">같은 집에 1990년 7월생 여자를 넣으면 <b><span data-calc="who.1990.female.total">7</span>점</b>이 나와요. 사람이 바뀌면 현관 판정도 달라져요.</p>
+        </div>
+      </li>
+
+      <li class="step extra">
+        <p class="fine">주변 형세를 묻는 다섯 문항이 더 있어요. 모르면 건너뛰어도 돼요.</p>
+      </li>
+
+      <li class="step result" data-n="4">
+        <h3>점수와 판정이 바로 나와요</h3>
+        <p class="headline" data-calc="headline">3개 항목 중 1개가 길방이에요</p>
+        <p class="how">맨 위에 놓은 결과지가 이 단계에서 보는 내용이에요. 흉이 나와도 가리지 않고 모두 보여드려요.</p>
+      </li>
+    </ol>
+
+    <p class="border"><span>여기까지 무료예요</span><span>여기부터 유료예요</span></p>
+
+    <ol class="steps" start="5">
+      <li class="step full" data-n="5">
+        <div class="full-top">
+          <h3>판정마다<br>출처까지 열어요</h3>
+          <p class="how">판정마다 세 가지를 같은 순서로 붙여요. 출처가 없는 판정은 화면에 내지 않아요.</p>
+        </div>
+        <ul class="chain">
+          <li><strong>입력값</strong><p>어느 칸을 골랐는지 확인해요.</p></li>
+          <li><strong>이론 규칙</strong><p>두 방위를 어떻게 짝지었는지 살펴봐요.</p></li>
+          <li><strong>출처</strong><p>근거를 어디까지 확인했는지 알려드려요.</p></li>
+        </ul>
+        <p class="fine">비보는 배치를 바꿔 보완하는 방법이에요. 돈이 들지 않는 것만 적어요.<br>원전과 대조하지 못한 자료는 2차 자료라고 적어요.</p>
+        <a class="more" href="index.html#/example">예시 집을 앱에서 열어 보기</a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="stop in">
+    <div>
+      <h2>확정하지 못하면<br>팔지 않아요</h2>
+      <p class="why">방향이 경계에 걸리거나 자리를 모르면 종합 점수를 내지 않아요. 그때는 구매 버튼도 열리지 않아요. 이유와 고치는 방법은 무료로 알려드려요.</p>
+    </div>
+    <div class="case">
+      <p class="none">종합 점수 없음</p>
+      <p data-calc="center.0">안방이 중궁(집 한가운데 칸)에 있어요.</p>
+      <p data-calc="center.1">중궁에는 방위가 없어요.</p>
+      <p data-calc="centerfix.0">침대가 놓인 자리를 기준으로 다시 찍어 주세요.</p>
+    </div>
+  </section>
+
+  <section class="price in">
+    <h2>판정은 모두 무료예요</h2>
+    <dl class="num">
+      <div class="row"><dt>0원</dt><dd><b>미리보기</b>종합 점수, 현관·안방·부엌의 길흉, 길흉 지도, 주변 형세</dd></div>
+      <div class="row"><dt data-calc="price.layout">9,900원</dt><dd><b>방별 배치안, 집 1곳</b>판정 근거와 출처, 비보 처방<br><span>나머지 방의 배치안, 옮기는 순서</span></dd></div>
+      <div class="row"><dt data-calc="price.compare">19,900원</dt><dd><b>후보 집 3곳 비교와 택일</b>판정 근거와 출처, 비보 처방<br><span>집 3곳 비교표, 이사 날짜 후보</span></dd></div>
+    </dl>
+    <p class="fine">배치안과 비교표는 따로 제공해요.<br>결제해도 점수와 판정은 바뀌지 않아요.<br>리포트를 열기 전에는 전액 환불할 수 있어요. 한 번 열면 단순 변심으로는 환불할 수 없어요.</p>
+  </section>
+
+  <section class="in">
+    <p class="never">부적도 소품도 팔지 않아요.<br>업체를 소개하지 않아요.<br>효능을 약속하지 않아요.<br>이 집을 고르라거나 피하라고 말하지 않아요.</p>
+  </section>
+
+  <section class="end in">
+    <h2>우리 집은<br>어떻게 나올까요?</h2>
+    <a class="cta" href="index.html">우리 집 계산해 보기</a>
+  </section>
+</main>
+
+<footer class="in"><p class="fine">전통 이론 기반 참고 자료입니다. 계약과 이사의 최종 판단은 본인에게 있습니다.</p><p class="fine"><a href="terms.html">이용약관</a> · <a href="refund.html">환불 안내</a> · <a href="privacy.html">개인정보 처리방침</a></p><!--seller--><p class="fine seller">{{seller}}</p><!--/seller--></footer>
+</body>
+</html>

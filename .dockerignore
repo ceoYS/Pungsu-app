@@ -1,0 +1,14 @@
+# 모두 빼고 필요한 것만 넣는다. 새 파일이 실수로 이미지에 들어가지 않게 한다.
+*
+!package.json
+!deploy/fonts.js
+!server/*.js
+!app/index.html
+!app/shop.html
+!app/orders.html
+!app/terms.html
+!app/privacy.html
+!app/refund.html
+!app/css
+!app/js
+!app/fonts

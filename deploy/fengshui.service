@@ -1,0 +1,27 @@
+# systemd로 직접 띄울 때 쓰는 견본. /etc/systemd/system/fengshui.service로 복사한다.
+# 코드는 /srv/fengshui, 환경변수는 /etc/fengshui.env(root만 읽기), 주문은 /var/lib/fengshui에 둔다.
+[Unit]
+Description=Fengshui house review
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=fengshui
+Group=fengshui
+WorkingDirectory=/srv/fengshui
+Environment=NODE_ENV=production
+Environment=ORDER_DIR=/var/lib/fengshui
+EnvironmentFile=/etc/fengshui.env
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=3
+StateDirectory=fengshui
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

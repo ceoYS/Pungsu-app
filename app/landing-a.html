@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="이사나 계약 전에 전통 풍수 규칙으로 집의 방위를 계산하고, 판정마다 근거를 보여드려요.">
+<title>풍수 집평가 · 시안 A 증거형</title>
+<link rel="icon" href="data:,">
+<style>
+  /* 굵기는 300, 400, 600만 쓴다. 강조색은 파랑 하나다. 글꼴 파일은 넣지 않아서 Pretendard가 없으면 기기 글꼴로 보인다. */
+  :root { --ink: #14213d; --text: #33415c; --muted: #5b6b85; --line: #cfd8e6; --accent: #1d6fe0; --accent-ink: #1559b8; --tint: #eaf2fe; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 16px; font-weight: 400; line-height: 1.7; color: var(--text); background: #fff;
+    word-break: keep-all; overflow-wrap: break-word; -webkit-text-size-adjust: 100%;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .in { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  h1, h2 { font-weight: 300; color: var(--ink); letter-spacing: -0.035em; }
+  h1 { font-size: clamp(36px, 4.7vw, 66px); line-height: 1.14; }
+  h2 { font-size: clamp(28px, 3.4vw, 46px); line-height: 1.18; }
+  b, strong, th { font-weight: 600; color: var(--ink); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  header { display: flex; align-items: center; min-height: 64px; color: var(--ink); font-weight: 600; letter-spacing: -0.01em; }
+
+  /* 첫 화면: 왼쪽은 말, 오른쪽은 증거 */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 12px; padding-bottom: 88px; }
+  .hero p.lead { max-width: 25em; margin-top: 18px; }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px; margin-top: 24px;
+    background: var(--accent); color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; border-radius: 6px;
+  }
+  .cta:hover { background: var(--accent-ink); }
+
+  /* 결과지. 앱 화면의 점수, 지도, 계산표를 한 장에 놓았다 */
+  .sheet { border-top: 2px solid var(--ink); color: var(--ink); min-width: 0; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 14px 0 18px; }
+  .stamp { display: inline-block; border: 1px solid var(--ink); font-size: 12.5px; line-height: 1; padding: 5px 7px; margin-bottom: 8px; }
+  .who { font-size: 14px; line-height: 1.6; color: var(--text); }
+  .score { flex: none; font-size: clamp(68px, 8vw, 112px); font-weight: 300; line-height: 0.9; letter-spacing: -0.05em; }
+  .score small { font-size: 0.26em; font-weight: 400; letter-spacing: 0; margin-left: 4px; }
+  .map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .cell { background: #fff; min-height: 92px; padding: 9px 10px; font-size: 13px; line-height: 1.4; color: var(--muted); position: relative; }
+  .cell i { font-style: normal; display: block; }
+  .cell .luck { font-size: 21px; font-weight: 300; line-height: 1.3; color: var(--ink); }
+  .cell.good { background: var(--tint); }
+  .cell.good .luck { font-weight: 600; color: var(--accent-ink); }
+  .cell .room { position: absolute; right: 0; top: 0; background: var(--ink); color: #fff; font-size: 12px; line-height: 1; padding: 5px 7px; }
+  .sum { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; margin-top: 14px; }
+  .sum th, .sum td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .sum td { color: var(--text); }
+  .sum .r { text-align: right; }
+  .sum tr:last-child > * { border-bottom: 0; color: var(--ink); }
+  .fine { font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+
+  /* 근거: 세 줄을 옆으로 펼친다 */
+  .trace { border-top: 1px solid var(--line); padding-top: 72px; padding-bottom: 104px; }
+  .trace-top { display: grid; gap: 16px; }
+  .verdict { font-size: 17px; color: var(--ink); margin-top: 44px; }
+  .chain { list-style: none; display: grid; }
+  .chain li { border-top: 1px solid var(--ink); padding: 14px 0 28px; }
+  .chain strong { display: block; font-size: 14px; margin-bottom: 8px; color: var(--accent-ink); }
+  .chain p { color: var(--ink); }
+
+  /* 같은 집, 다른 사람: 큰 숫자 세 줄 */
+  .people { padding-bottom: 112px; }
+  .rows { margin-top: 36px; border-top: 1px solid var(--ink); list-style: none; }
+  .rows li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .rows .big { grid-row: span 2; font-size: clamp(44px, 6vw, 80px); font-weight: 300; line-height: 1; letter-spacing: -0.04em; color: var(--ink); text-align: right; }
+  .rows .big small { font-size: 16px; font-weight: 400; letter-spacing: 0; margin-left: 3px; }
+  .rows b { font-size: 17px; }
+
+  /* 판정 불가: 빈 점수를 그대로 둔다 */
+  .stop .in { display: grid; gap: 36px; }
+  .stop .case { border: 1px dashed #8f9db4; padding: 32px 24px; }
+  .stop .case b { display: block; font-size: 28px; font-weight: 300; line-height: 1.2; letter-spacing: -0.03em; color: var(--muted); margin-bottom: 16px; }
+  .stop .case p { color: var(--ink); }
+
+  /* 가격 */
+  .price { padding-top: 104px; padding-bottom: 96px; }
+  .price dl { margin-top: 40px; }
+  .price .row { display: grid; gap: 4px 32px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .price dt { font-size: 30px; font-weight: 300; line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); }
+  .price dd b { display: block; font-size: 17px; }
+  .soon { color: var(--muted); }
+
+  /* 하지 않는 것: 문장으로만 */
+  .never { max-width: 21em; font-size: clamp(20px, 2.2vw, 28px); font-weight: 300; line-height: 1.6; letter-spacing: -0.02em; color: var(--ink); padding-bottom: 104px; }
+
+  .end { border-top: 2px solid var(--ink); padding-top: 56px; padding-bottom: 40px; }
+  .end .fine { margin-top: 28px; }
+  .label { font-size: 12.5px; line-height: 1.6; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; padding-bottom: 28px; margin-top: 40px; }
+
+  @media (min-width: 900px) {
+    .in { padding: 0 40px; }
+    .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 5vw, 72px); padding-top: 48px; padding-bottom: 128px; }
+    .hero .say { padding-top: 26px; }
+    .cell { min-height: 104px; }
+    .trace-top { grid-template-columns: 7fr 5fr; align-items: end; }
+    .chain { grid-template-columns: 3fr 4fr 4fr; column-gap: 32px; }
+    .people { display: grid; grid-template-columns: 4fr 8fr; gap: 64px; }
+    .rows { margin-top: 0; }
+    .stop .in { grid-template-columns: 6fr 6fr; gap: 64px; align-items: center; }
+    .stop .case { order: -1; padding: 64px 40px; }
+    .price .row { grid-template-columns: 4fr 8fr; align-items: baseline; }
+    .price dt { font-size: 40px; }
+    .never { margin-left: 33.333%; padding-left: 21px; }
+    .end { display: grid; grid-template-columns: 7fr 5fr; align-items: end; gap: 32px; }
+    .end .act { text-align: right; }
+  }
+  /* 지도와 계산표는 칸 글자가 겹치지 않을 만큼 넓을 때만 나란히 놓는다 */
+  @media (min-width: 1120px) {
+    .sheet-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+    .sum { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="in">풍수 집평가</header>
+
+<main>
+  <section class="hero in">
+    <div class="say">
+      <h1>이 집은 42점.<br>왜 42점인지<br>보여드려요</h1>
+      <p class="lead">현관·안방·부엌의 방위를 전통 풍수 규칙으로 계산해요. 점수만 던지지 않고 계산식을 옆에 적어요.</p>
+      <a class="cta" href="index.html">우리 집 계산해 보기</a>
+    </div>
+
+    <figure class="sheet" aria-label="예시 집의 실제 계산 결과">
+      <div class="sheet-head">
+        <figcaption>
+          <span class="stamp">예시</span>
+          <p class="who">1990년 7월생 남자<br>현관 방향 352도(북쪽)</p>
+        </figcaption>
+        <p class="score num"><span data-calc="total">42</span><small>점</small></p>
+      </div>
+      <div class="sheet-body">
+        <div class="map" role="img" aria-label="길흉 지도. 북쪽 현관은 길, 서남쪽 안방은 흉, 동북쪽 부엌은 흉">
+          <div class="cell"><i data-calc="cell0.dir">서북</i><i class="luck" data-calc="cell0.luck">흉</i><i data-calc="cell0.star">육살</i></div>
+          <div class="cell good"><i data-calc="cell1.dir">북</i><i class="luck" data-calc="cell1.luck">길</i><i data-calc="cell1.star">복위</i><i class="room">현관</i></div>
+          <div class="cell"><i data-calc="cell2.dir">동북</i><i class="luck" data-calc="cell2.luck">흉</i><i data-calc="cell2.star">오귀</i><i class="room">부엌</i></div>
+          <div class="cell"><i data-calc="cell3.dir">서</i><i class="luck" data-calc="cell3.luck">흉</i><i data-calc="cell3.star">화해</i></div>
+          <div class="cell"><i>중궁</i></div>
+          <div class="cell good"><i data-calc="cell5.dir">동</i><i class="luck" data-calc="cell5.luck">길</i><i data-calc="cell5.star">천의</i></div>
+          <div class="cell"><i data-calc="cell6.dir">서남</i><i class="luck" data-calc="cell6.luck">흉</i><i data-calc="cell6.star">절명</i><i class="room">안방</i></div>
+          <div class="cell good"><i data-calc="cell7.dir">남</i><i class="luck" data-calc="cell7.luck">길</i><i data-calc="cell7.star">연년</i></div>
+          <div class="cell good"><i data-calc="cell8.dir">동남</i><i class="luck" data-calc="cell8.luck">길</i><i data-calc="cell8.star">생기</i></div>
+        </div>
+        <div>
+          <table class="sum num">
+            <tbody>
+              <tr><th scope="row">현관</th><td data-calc="R1.tag">길 · 복위 80점</td><td class="r">× 3</td><td class="r" data-calc="R1.points">240</td></tr>
+              <tr><th scope="row">안방</th><td data-calc="R2.tag">흉 · 절명 0점</td><td class="r">× 2</td><td class="r" data-calc="R2.points">0</td></tr>
+              <tr><th scope="row">부엌</th><td data-calc="R3.tag">흉 · 오귀 10점</td><td class="r">× 1</td><td class="r" data-calc="R3.points">10</td></tr>
+              <tr><th scope="row">합계</th><td colspan="2" class="r" data-calc="sum">250 ÷ 6</td><td class="r"><b><span data-calc="total">42</span>점</b></td></tr>
+            </tbody>
+          </table>
+          <p class="fine">점수 숫자와 비중은 서비스가 정한 값이에요. 원전에는 길흉과 순서만 있어요.</p>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="trace in">
+    <div class="trace-top">
+      <h2>‘흉’ 한 글자 뒤에<br>세 줄이 따라와요</h2>
+      <p>모든 판정에 같은 순서로 붙어요. 출처가 비어 있는 판정은 화면에 내지 않아요.</p>
+    </div>
+    <p class="verdict"><b>안방</b> · <span data-calc="R2.tag">흉 · 절명 0점</span></p>
+    <ol class="chain">
+      <li><strong>입력값</strong>
+        <p data-calc="R2.input.0">현관은 북쪽(감)이에요.</p>
+        <p data-calc="R2.input.1">안방은 서남쪽(곤)이에요.</p></li>
+      <li><strong>이론 규칙</strong>
+        <p data-calc="R2.rule.0">안방이 현관과 같은 무리인지 봐요.</p>
+        <p data-calc="R2.rule.1">감은 동 무리예요.</p>
+        <p data-calc="R2.rule.2">곤은 서 무리예요.</p>
+        <p data-calc="R2.rule.3">두 무리가 서로 달라요.</p>
+        <p data-calc="R2.rule.4">8방위 표에서 절명에 해당해요.</p>
+        <p data-calc="R2.rule.5">절명은 흉한 쪽 별이에요.</p>
+        <p data-calc="R2.rule.6">종합 점수에는 2배로 들어가요.</p></li>
+      <li><strong>출처</strong>
+        <p data-calc="R2.source.0">양택삼요의 문·주·조 배합: 한국민족문화대백과사전 「양택」 (2차 자료)</p>
+        <p data-calc="R2.source.1">팔택 8방위 표: 대기원(大紀元)에 실린 8방위 표 (2차 자료)</p></li>
+    </ol>
+    <p class="fine">전체 리포트에서 열리는 문장 그대로예요. 원전과 대조하지 못한 자료는 ‘2차 자료’라고 적어요.</p>
+  </section>
+
+  <section class="people in">
+    <div>
+      <h2>같은 집도<br>사람이 바뀌면<br>점수가 달라요</h2>
+      <p style="margin-top:18px">위 예시 집에 다른 사람을 넣어 봤어요. 태어난 해와 성별로 정하는 본명괘가 달라서 현관 판정이 바뀌어요.</p>
+    </div>
+    <ul class="rows num">
+      <li><b>1989년 7월생 여자</b><span class="big"><span data-calc="who.1989.female.total">52</span><small>점</small></span><span>현관 <span data-calc="who.1989.female.R1">길 · 생기 100점</span></span></li>
+      <li><b>1990년 7월생 남자</b><span class="big"><span data-calc="who.1990.male.total">42</span><small>점</small></span><span>현관 <span data-calc="who.1990.male.R1">길 · 복위 80점</span></span></li>
+      <li><b>1990년 7월생 여자</b><span class="big"><span data-calc="who.1990.female.total">7</span><small>점</small></span><span>현관 <span data-calc="who.1990.female.R1">흉 · 오귀 10점</span></span></li>
+    </ul>
+  </section>
+
+  <section class="stop">
+    <div class="in">
+      <h2>확정하지 못하면<br>점수도 내지 않고<br>팔지도 않아요</h2>
+      <div class="case">
+        <b>종합 점수 없음</b>
+        <p data-calc="center.0">안방이 중궁(집 한가운데 칸)에 있어요.</p>
+        <p data-calc="center.1">중궁에는 방위가 없어요.</p>
+        <p style="margin-top:12px">이런 집에는 이유와 다시 찍는 방법을 알려드려요. 구매 버튼은 열리지 않아요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="price in">
+    <h2>판정은 모두 무료예요</h2>
+    <dl class="num">
+      <div class="row"><dt>0원</dt><dd><b>미리보기</b>종합 점수, 현관·안방·부엌의 길흉, 길흉 지도, 주변 형세</dd></div>
+      <div class="row"><dt data-calc="price.layout">9,900원</dt><dd><b>방별 배치안, 집 1곳</b>판정 근거와 출처, 돈이 들지 않는 비보 처방<br><span class="soon">준비 중: 나머지 방의 배치안, 옮기는 순서</span></dd></div>
+      <div class="row"><dt data-calc="price.compare">19,900원</dt><dd><b>후보 집 3곳 비교와 택일</b>판정 근거와 출처, 돈이 들지 않는 비보 처방<br><span class="soon">준비 중: 집 3곳 비교표, 이사 날짜 후보</span></dd></div>
+    </dl>
+    <p class="fine">결제해도 점수와 판정은 바뀌지 않아요. 지금은 데모라 실제 결제가 없어요.</p>
+  </section>
+
+  <section class="in">
+    <p class="never">부적도 소품도 팔지 않아요. 효능을 약속하지 않아요. 이 집을 고르라거나 피하라고 말하지 않아요.</p>
+  </section>
+
+  <section class="end in">
+    <div>
+      <h2>우리 집은<br>어떻게 나올까요?</h2>
+      <p class="fine">전통 이론 기반 참고 자료입니다. 계약과 이사의 최종 판단은 본인에게 있습니다.</p>
+    </div>
+    <p class="act"><a class="cta" href="index.html">우리 집 계산해 보기</a></p>
+  </section>
+</main>
+
+<footer class="in"><p class="label">시안 A · 증거형. 실제 계산 결과 한 장을 첫 화면에 놓고, 점수에서 계산식과 출처까지 거꾸로 따라가게 했어요.</p></footer>
+</body>
+</html>

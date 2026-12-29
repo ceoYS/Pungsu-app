@@ -1,0 +1,13 @@
+{
+  "name": "fengshui-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "전통 풍수 규칙으로 집의 방위를 살펴보는 웹앱",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server/index.js",
+    "start:toss-docs": "PAYMENT_MODE=toss-docs node server/index.js",
+    "fonts": "node deploy/fonts.js",
+    "test": "node app/tests/calc.test.js && node app/tests/ipchun.test.js && node app/tests/app.test.js && node app/tests/compass.test.js && node app/tests/landing.test.js && node --test --test-isolation=none server/tests/*.test.js"
+  }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>주문 내역 · 풍수 집평가</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<nav class="mast no-print"><a href="index.html">풍수 집평가</a><a href="orders.html">주문 내역</a></nav>
+<p class="opt center no-print">{{mode}}</p>
+<main class="wrap">
+  <div id="order"><p class="note">주문 내역을 확인하고 있어요.</p></div>
+  <p role="alert" class="error" id="error"></p>
+  <article id="report"></article>
+</main>
+<footer class="policies no-print"><a href="terms.html">이용약관</a><a href="refund.html">환불 안내</a><a href="privacy.html">개인정보 처리방침</a></footer>
+<!--seller--><p class="wrap foot seller no-print">{{seller}}</p><!--/seller-->
+<script src="js/orders.js"></script>
+</body>
+</html>
